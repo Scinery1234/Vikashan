@@ -51,7 +51,7 @@ async function writeVault(member) {
   return v
 }
 // The Compass is program work and stays as it is. The resume and the "about you"
-// answers are part of Sky's memory, so they are encrypted with the member's key.
+// answers are part of Pip's memory, so they are encrypted with the member's key.
 const PRIVATE_TOOLS = ['profile', 'about', 'steer']
 async function getTool(member, tool) {
   const { data } = await supabase.from('newpage_tools').select('data').eq('member_id', member.id).eq('tool', tool).maybeSingle()
@@ -128,9 +128,9 @@ export default async function handler(req, res) {
   await refreshContent()
   const b = req.body || {}
 
-  // Sky and the tools ($25 a month): no 1:1 sessions or program renewals, and fair-use limits.
+  // Pip and the tools ($25 a month): no 1:1 sessions or program renewals, and fair-use limits.
   if (isTools(member)) {
-    if (['renew_checkout', 'hours_checkout', 'session_book'].includes(b.action)) return res.status(403).json({ error: 'That’s part of the four-week New Page program, which includes a human coach. Your membership covers Sky and the tools.', code: 'tools' })
+    if (['renew_checkout', 'hours_checkout', 'session_book'].includes(b.action)) return res.status(403).json({ error: 'That’s part of the four-week New Page program, which includes a human coach. Your membership covers Pip and the tools.', code: 'tools' })
     const kind = b.action === 'coach' ? 'messages' : b.action === 'resume_tailor' ? 'tailored' : (b.action === 'cover_draft' || (b.action === 'doc_generate' && b.kind === 'cover')) ? 'covers' : null
     if (kind) {
       const a = await usageAllowance(member, kind)
@@ -617,7 +617,7 @@ export default async function handler(req, res) {
       return res.json({ ...(await me(updated, coachOf(b.coach))), result: { quadrant: r.quadrant, clarity: r.clarity, capacity: r.capacity, struggling: answers.feel === 5, lowMood: answers.feel === 4 } })
     }
 
-    // ── Sky's memory: what it knows, who can see it, and the member's controls ──
+    // ── Pip's memory: what it knows, who can see it, and the member's controls ──
     case 'context_get':
       return res.json(await contextOf(member, coachOf(b.coach)))
 
@@ -645,8 +645,8 @@ export default async function handler(req, res) {
       const note = cleanNote(b.note)
       if (!note) return res.status(400).json({ error: 'Write the note first.' })
       const { memory } = await load(member)
-      if (isDuplicateNote(note, memory.map(m => m.note))) return res.status(400).json({ error: 'Sky already has that.' })
-      if (memory.length >= MEMORY_LIMIT) return res.status(400).json({ error: `Sky keeps up to ${MEMORY_LIMIT} notes. Delete one to make room.` })
+      if (isDuplicateNote(note, memory.map(m => m.note))) return res.status(400).json({ error: 'Pip already has that.' })
+      if (memory.length >= MEMORY_LIMIT) return res.status(400).json({ error: `Pip keeps up to ${MEMORY_LIMIT} notes. Delete one to make room.` })
       const v = await writeVault(member)
       await supabase.from('newpage_memory').insert({ member_id: member.id, note: sealText(v, 'mem', note) })
       return res.json(await contextOf(member, coachOf(b.coach)))
@@ -693,7 +693,7 @@ export default async function handler(req, res) {
       await supabase.from('newpage_shares').delete().eq('id', b.id).eq('member_id', member.id)
       return res.json(await contextOf(member, coachOf(b.coach)))
 
-    // Everything Sky holds about them, as a file; and erasing it.
+    // Everything Pip holds about them, as a file; and erasing it.
     case 'data_export':
       return res.json({ export: await exportMemory(member) })
     case 'data_delete': {
@@ -727,9 +727,9 @@ export default async function handler(req, res) {
       const data = await load(member, coach)
       const [cp, aboutRaw, profile, recent] = await Promise.all([getTool(member, 'compass'), getTool(member, 'about'), getTool(member, 'profile'),
         supabase.from('newpage_docs').select('kind, content').eq('member_id', member.id).eq('kind', 'resume').order('created_at', { ascending: false }).limit(5)])
-      // Sky keeps its own notes as it learns, unless the member has switched that off.
+      // Pip keeps its own notes as it learns, unless the member has switched that off.
       const learn = member.learn !== false && !!vault
-      // Sky's private self-checks: the most recent steer for this focus shapes the next replies.
+      // Pip's private self-checks: the most recent steer for this focus shapes the next replies.
       const steerAll = (await getTool(member, 'steer')) || {}
       const current = steerAll[coach] && Date.now() - new Date(steerAll[coach].at).getTime() < 3 * 24 * 60 * 60 * 1000 ? steerAll[coach] : null
       const system = coachSystem({
@@ -765,7 +765,7 @@ export default async function handler(req, res) {
         reply = await runCoach({ system, messages: toApiMessages(data.messages, text), tools, learn })
       } catch (err) {
         console.error('Coach failed:', err)
-        return res.status(502).json({ error: err.status ? aiMessage(err) : 'Sky couldn’t answer just now. Please try again in a minute.' })
+        return res.status(502).json({ error: err.status ? aiMessage(err) : 'Pip couldn’t answer just now. Please try again in a minute.' })
       }
       await store([{ role: 'user', content: text }, { role: 'assistant', content: reply.text }])
 
@@ -791,7 +791,7 @@ export default async function handler(req, res) {
           check = cleanCheck(await askJson({ system: 'You are a careful, fair reviewer of coaching conversations. Answer in the exact shape asked.', prompt: checkPrompt({ kind, recent, week, memberAims: aims, focus: COACH_NAME(coach) }), schema: CHECK_SCHEMA, maxTokens: 600 }))
           const next = { ...steerAll, [coach]: { at: new Date().toISOString(), kind, n: nUser, on_track: check.on_track, summary: check.summary, steer: check.steer } }
           await setTool(member, 'steer', next)
-        } catch (err) { console.error('Sky self-check failed (reply was still sent):', err.message) }
+        } catch (err) { console.error('Pip self-check failed (reply was still sent):', err.message) }
       }
       return res.json({ ...(await me(member, coach)), usedTools: reply.used.map(u => u.name), ...(check ? { selfCheck: { kind, onTrack: check.on_track } } : {}) })
     }

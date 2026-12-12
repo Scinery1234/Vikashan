@@ -126,7 +126,7 @@ test('every full reading belongs to a lesson, ends with something to try, and pr
   }
 })
 
-test('the AI is always Sky: no content uses the old coach names or lets the AI pose as Vik', async () => {
+test('the AI is always Pip: no content uses the old coach names or lets the AI pose as Vik', async () => {
   const { readFileSync, readdirSync } = await import('node:fs')
   const files = [...readdirSync('newpage').filter(f => f.endsWith('.js')).map(f => 'newpage/' + f), ...readdirSync('newpage/app').map(f => 'newpage/app/' + f), 'newpage/program/index.html', 'lib/newpage-emails.js']
   for (const f of files) {

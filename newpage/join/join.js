@@ -25,16 +25,16 @@ function render() {
 // The $25-a-month plan: no extra hours, no scholarship codes, renews monthly.
 function renderTools() {
   document.querySelector('#form-screen .note').textContent = 'join'
-  document.querySelector('#form-screen h1').replaceChildren('Start ', Object.assign(document.createElement('span'), { className: 'hl', textContent: 'Sky and the tools' }))
-  document.querySelector('#form-screen .lead').textContent = 'Sky the AI Coach, the Compass, the resume and cover letter writers, your planner and notes. $25 a month, cancel any time.'
+  document.querySelector('#form-screen h1').replaceChildren('Start ', Object.assign(document.createElement('span'), { className: 'hl', textContent: 'Pip and the tools' }))
+  document.querySelector('#form-screen .lead').textContent = 'Pip the AI Coach, the Compass, the resume and cover letter writers, your planner and notes. $25 a month, cancel any time.'
   $('hours-field').hidden = true; $('j-code').closest('.field').hidden = true
   const box = $('summary'); box.replaceChildren()
   const row = (l, r, cls) => { const d = document.createElement('div'); d.className = 'sum ' + (cls || ''); const a = document.createElement('span'), b = document.createElement('span'); a.textContent = l; b.textContent = r; d.append(a, b); box.append(d) }
-  row('Sky and the tools, monthly', '$25 / month')
+  row('Pip and the tools, monthly', '$25 / month')
   row('Today', '$25', 'total')
   text($('j-submit'), S.busy ? 'One moment…' : 'Pay $25 and start')
   $('j-submit').disabled = S.busy
-  text($('j-fine'), 'Pay by card on the next page. Renews each month at $25 until you cancel, which you can do any time from the app. You keep access to the end of the month you’ve paid for. Each month includes 300 messages to Sky, 3 resumes, 150 tailored resumes and 100 cover letters. Coaching, not therapy. For people 18 and over.')
+  text($('j-fine'), 'Pay by card on the next page. Renews each month at $25 until you cancel, which you can do any time from the app. You keep access to the end of the month you’ve paid for. Each month includes 300 messages to Pip, 3 resumes, 150 tailored resumes and 100 cover letters. Coaching, not therapy. For people 18 and over.')
 }
 
 async function post(body) {
@@ -82,7 +82,7 @@ function signIn(session) { try { localStorage.setItem('np_app_session', session)
 function showDone({ scholarship = false, email = '', session = null, checking = false, problem = '', plan = S.plan } = {}) {
   $('form-screen').hidden = true; $('cancel-screen').hidden = true; $('done-screen').hidden = false
   const signedIn = session ? signIn(session) : false
-  text($('done-title'), checking ? 'Thanks. One moment…' : plan === 'tools' ? 'You’re in. Welcome to Sky and the tools.' : 'You’re in. Welcome to New Page.')
+  text($('done-title'), checking ? 'Thanks. One moment…' : plan === 'tools' ? 'You’re in. Welcome to Pip and the tools.' : 'You’re in. Welcome to New Page.')
   text($('done-text'), problem || (checking ? 'We’re confirming your payment.'
     : scholarship ? 'Your scholarship is confirmed, and you’re signed in.'
       : 'Your payment went through' + (signedIn ? ', and you’re signed in.' : '.')))
@@ -90,8 +90,8 @@ function showDone({ scholarship = false, email = '', session = null, checking = 
   if (!checking && !problem) {
     const steps = plan === 'tools' ? [
       signedIn ? 'Tap the button below to open New Page.' : `Open the welcome email we’ve sent${email ? ' to ' + email : ''}. Its button signs you straight in.`,
-      'Do the 2-minute check-in under Me, so Sky knows where you’re starting from.',
-      'Say hello to Sky in the Coach tab, then look in Tools for the Compass and the writers.'
+      'Do the 2-minute check-in under Me, so Pip knows where you’re starting from.',
+      'Say hello to Pip in the Coach tab, then look in Tools for the Compass and the writers.'
     ] : [
       signedIn ? 'Tap the button below to open your New Page.' : `Open the welcome email we’ve sent${email ? ' to ' + email : ''}. Its button signs you straight in. (Check your junk folder if it’s not there in a few minutes.)`,
       'Do your 2-minute check-in, or open Today if you’ve taken the quiz. That’s your plan for the four weeks.',

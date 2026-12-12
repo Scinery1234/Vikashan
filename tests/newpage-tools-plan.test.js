@@ -28,9 +28,9 @@ test('fair-use limits: 300 messages, 3 resumes, 150 tailored, 100 cover letters 
   assert.ok(isTools({ source: 'tools' }) && !isTools({ source: 'purchase' }) && !isTools(null))
 })
 
-test('Sky knows a tools member has no program weeks or 1:1, and points to a human coach', () => {
+test('Pip knows a tools member has no program weeks or 1:1, and points to a human coach', () => {
   const sys = coachSystem({ member: { name: 'Ana', source: 'tools', quadrant: 'launch', plan_started_at: new Date().toISOString() }, tasks: [], memory: [], coach: 'career' })
-  assert.ok(/Sky and the tools member/.test(sys) && /no program weeks/.test(sys) && /human coach/.test(sys))
+  assert.ok(/Pip and the tools member/.test(sys) && /no program weeks/.test(sys) && /human coach/.test(sys))
   assert.ok(!/week 1 of 4/.test(sys) && !/This week's tasks/.test(sys))
   const prog = coachSystem({ member: { name: 'Jo', source: 'purchase', quadrant: 'launch', plan_started_at: new Date().toISOString() }, tasks: [], memory: [], coach: 'career' })
   assert.ok(/week 1 of 4/.test(prog))
@@ -43,7 +43,7 @@ test('the app payload marks the plan, hides buying, and the welcome email does n
   const p = buildMe({ member: { id: 'y', email: 'b@b.co', source: 'purchase', plan_started_at: new Date().toISOString() }, ...base })
   assert.equal(p.member.plan, 'program'); assert.equal(p.member.canBuy, true)
   const mail = toolsWelcomeEmail({ name: 'Ana Reyes', link: 'https://x/app?t=1' })
-  assert.match(mail.subject, /Sky and the tools/)
+  assert.match(mail.subject, /Pip and the tools/)
   assert.ok(mail.html.includes('300 messages') && mail.html.includes('3 resumes') && mail.html.includes('100 cover letters') && mail.html.includes('150 resumes tailored') && /human coach/.test(mail.html))
   assert.ok(!/Vik/.test(mail.html), 'the tools welcome email does not name Vik')
 })

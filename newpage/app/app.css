@@ -231,7 +231,7 @@
 .revise .field label { font-weight: 600; font-size: 14px; }
 .base-draft { background: #fff; border: 1.5px solid var(--rule); border-radius: 8px; padding: 18px 20px; font-size: 15px; line-height: 1.5; } .base-draft p { margin: 0 0 10px; }
 
-/* ── Sky, the AI Coach: header and the slide-in panel ── */
+/* ── Pip, the AI Coach: header and the slide-in panel ── */
 .sky-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
 .sky-head h2 { margin: 0; }
 .sky-focus { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
