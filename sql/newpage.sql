@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS newpage_events (
 );
 CREATE INDEX IF NOT EXISTS newpage_events_created_idx ON newpage_events (created_at);
 
--- Scholarship applications. Vik sets status to 'approved' or 'declined' and
+-- Scholarship applications. The coach sets status to 'approved' or 'declined' and
 -- decided_at; the form closes after 5 approvals in a calendar month.
 CREATE TABLE IF NOT EXISTS newpage_scholarships (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -240,7 +240,7 @@ ALTER TABLE bookings ADD COLUMN IF NOT EXISTS newpage_member_id uuid REFERENCES 
 CREATE INDEX IF NOT EXISTS idx_bookings_np_member ON bookings(newpage_member_id);
 
 INSERT INTO session_types (name, description, duration_mins, price_min_cents, price_max_cents, is_free, buffer_mins, max_per_day, members_only)
-SELECT 'New Page 1:1 session', 'Your 60-minute session with Vik, included in New Page.', 60, 0, 0, true, 15, 5, true
+SELECT 'New Page 1:1 session', 'Your 60-minute session with a human coach, included in New Page.', 60, 0, 0, true, 15, 5, true
 WHERE NOT EXISTS (SELECT 1 FROM session_types WHERE name = 'New Page 1:1 session');
 
 -- ── Payments and scholarship codes ──
@@ -291,12 +291,12 @@ CREATE TABLE IF NOT EXISTS newpage_notes (
 CREATE INDEX IF NOT EXISTS newpage_notes_member_idx ON newpage_notes (member_id, updated_at DESC);
 ALTER TABLE newpage_notes ENABLE ROW LEVEL SECURITY;
 
--- ── Coach panel: tasks Vik adds, and Vik's private notes on a member ──
+-- ── Coach panel: tasks the coach adds, and the coach's private notes on a member ──
 ALTER TABLE newpage_tasks DROP CONSTRAINT IF EXISTS newpage_tasks_source_check;
 ALTER TABLE newpage_tasks ADD CONSTRAINT newpage_tasks_source_check CHECK (source IN ('you','coach','compass','vik'));
 ALTER TABLE newpage_members ADD COLUMN IF NOT EXISTS coach_notes text;
 
--- ── Editable content: Vik's edits to the program, library and emailed plans ──
+-- ── Editable content: edits to the program, library and emailed plans ──
 -- One row per edited item. Each row holds only the fields that differ from the original.
 CREATE TABLE IF NOT EXISTS newpage_content (
   key text PRIMARY KEY,
@@ -323,7 +323,7 @@ ALTER TABLE newpage_members ADD COLUMN IF NOT EXISTS memory_trashed_at timestamp
 ALTER TABLE newpage_members ADD COLUMN IF NOT EXISTS memory_purged_at timestamptz;
 ALTER TABLE newpage_members ADD COLUMN IF NOT EXISTS memory_reminder integer DEFAULT 0;  -- last reminder sent: 0, 7, 14 or 30
 
--- What a member chose to share with Vik (content is encrypted).
+-- What a member chose to share with the coach (content is encrypted).
 CREATE TABLE IF NOT EXISTS newpage_shares (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   member_id uuid REFERENCES newpage_members(id) ON DELETE CASCADE,
@@ -334,7 +334,7 @@ CREATE TABLE IF NOT EXISTS newpage_shares (
 CREATE INDEX IF NOT EXISTS newpage_shares_member_idx ON newpage_shares (member_id, created_at DESC);
 ALTER TABLE newpage_shares ENABLE ROW LEVEL SECURITY;
 
--- Every time Vik opens something a member has let him see.
+-- Every time the coach opens something a member has let them see.
 CREATE TABLE IF NOT EXISTS newpage_access_log (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   member_id uuid REFERENCES newpage_members(id) ON DELETE CASCADE,
