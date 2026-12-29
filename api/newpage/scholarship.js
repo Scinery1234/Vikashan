@@ -1,4 +1,4 @@
-import { sendMail } from '../../lib/newpage-mail.js'
+import { sendMail, fromAddress } from '../../lib/newpage-mail.js'
 import { supabase } from '../../lib/supabase.js'
 import { rateLimit, isBot } from '../../lib/security.js'
 import { esc } from '../../lib/newpage-emails.js'
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please fill in all four fields.' })
   }
 
-  // Places are counted when Vik approves an application, so the form closes
+  // Places are counted when the coach approves an application, so the form closes
   // once five have been approved this month.
   const { start, next, reopens } = monthBounds()
   const { count } = await supabase.from('newpage_scholarships')
@@ -54,7 +54,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'We couldn’t save your application. Please try again.' })
   }
 
-  const from = `${process.env.FROM_NAME} <${process.env.FROM_EMAIL}>`
+  const from = fromAddress()
   try {
     await sendMail({
       from, to: process.env.ADMIN_EMAIL, reply_to: email,
@@ -68,7 +68,7 @@ export default async function handler(req, res) {
     await sendMail({
       from, to: email, reply_to: process.env.ADMIN_EMAIL,
       subject: 'We’ve received your New Page scholarship application',
-      html: `<p>Hi ${esc(name.split(' ')[0])},</p><p>Thanks for applying for a New Page scholarship. Vik reads every application personally and will reply by email.</p><p>Vik</p>`
+      html: `<p>Hi ${esc(name.split(' ')[0])},</p><p>Thanks for applying for a New Page scholarship. A human coach reads every application and will reply by email.</p><p>The New Page team</p>`
     })
   } catch (err) {
     console.error('Scholarship emails failed:', err)

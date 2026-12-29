@@ -42,11 +42,11 @@ const stamp = (date, time) => date.replace(/-/g, '') + 'T' + (time || '09:00').r
 
 // Every scheduled task (it has a date) as an all-day or timed event.
 export function ics(tasks) {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vikashan//New Page//EN', 'CALSCALE:GREGORIAN']
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Purposefields//New Page//EN', 'CALSCALE:GREGORIAN']
   const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'
   for (const t of tasks) {
     if (!t.due) continue
-    lines.push('BEGIN:VEVENT', `UID:${t.id}@newpage.vikashan.com.au`, `DTSTAMP:${now}`)
+    lines.push('BEGIN:VEVENT', `UID:${t.id}@newpage.purposefields`, `DTSTAMP:${now}`)
     if (t.start) lines.push(`DTSTART:${stamp(t.due, t.start)}`, `DTEND:${stamp(t.due, addMinutes(t.start, t.mins || 30))}`)
     else lines.push(`DTSTART;VALUE=DATE:${t.due.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(t.due, 1).replace(/-/g, '')}`)
     lines.push(`SUMMARY:${icsEsc('New Page: ' + t.title)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:New Page', 'TRIGGER:-PT15M', 'END:VALARM', 'END:VEVENT')

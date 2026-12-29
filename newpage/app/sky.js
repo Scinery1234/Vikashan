@@ -41,12 +41,12 @@ export function openSky(ctx) {
     h('div', { class: 'drawer-body' },
       h('p', {}, 'Skaiy is an AI coach. Pick a focus below for the kind of conversation you need. Skaiy keeps one memory and one task list across all of them, so you never have to repeat yourself.'),
       !ctx.S.me.member.privacy && h('div', { class: 'tool-callout' },
-        h('div', {}, h('b', {}, 'Set up Skaiy (2 minutes)'), h('p', { class: 'small' }, 'Choose what Vik can see, add your resume and tell Skaiy about you. Skaiy keeps notes as you chat, so you never repeat yourself.')),
+        h('div', {}, h('b', {}, 'Set up Skaiy (2 minutes)'), h('p', { class: 'small' }, 'Choose what your human coach can see, add your resume and tell Skaiy about you. Skaiy keeps notes as you chat, so you never repeat yourself.')),
         h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { close(); ctx.go('tools', 'context') } }, 'Set up Skaiy')),
       h('ul', { class: 'sky-facts' },
-        h('li', {}, 'Skaiy is an AI. It is not Vik, and it can’t replace your 60-minute session with him.'),
+        h('li', {}, 'Skaiy is an AI. It isn’t your human coach, and it can’t replace your 60-minute session with them.'),
         h('li', {}, 'It’s coaching, not therapy. If things get heavy, Lifeline is on 13 11 14, any time.'),
-        h('li', {}, 'Skaiy keeps notes as you chat, without asking. You can see, edit and delete them in Your context, and you choose what Vik can see.')),
+        h('li', {}, 'Skaiy keeps notes as you chat, without asking. You can see, edit and delete them in Your context, and you choose what your human coach can see.')),
       h('ul', { class: 'focus-list' }, coaches.map(focusCard))))
   back = back || document.body
   const opener = back

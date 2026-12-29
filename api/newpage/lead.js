@@ -1,5 +1,5 @@
 import crypto from 'node:crypto'
-import { sendMail } from '../../lib/newpage-mail.js'
+import { sendMail, fromAddress } from '../../lib/newpage-mail.js'
 import { supabase } from '../../lib/supabase.js'
 import { rateLimit, isBot } from '../../lib/security.js'
 import { planEmail } from '../../lib/newpage-emails.js'
@@ -71,7 +71,7 @@ export default async function handler(req, res) {
     await refreshContent()
     const mail = planEmail({ name, quadrant: result.quadrant, answers, personal, introCall, token, struggling: result.struggling })
     await sendMail({
-      from: `${process.env.FROM_NAME} <${process.env.FROM_EMAIL}>`,
+      from: fromAddress(),
       to: email,
       reply_to: process.env.ADMIN_EMAIL,
       subject: mail.subject,

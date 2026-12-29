@@ -261,7 +261,7 @@ export const READINGS_UNSTICK = {
       '## What to do with a slow week',
       'Some weeks will be slow, and that’s fine. If you can do only one block, do it. If you can do none, do the five-minute version: open the document, read your reason card, and decide what the next block will be.',
       '## If you’d like more support',
-      'You can carry on alone with the plan you’ve built. Or, if you’d find regular support helpful, New Page can continue month by month, with another session with Vik each month. Only if it would help. There’s no pressure either way.',
+      'You can carry on alone with the plan you’ve built. Or, if you’d find regular support helpful, New Page can continue month by month, with another session with a human coach each month. Only if it would help. There’s no pressure either way.',
       '## Keep your tools',
       'Your Compass, your documents and your library stay yours. Your planner keeps working. The structure you’ve built is still useful.',
       '## A worked example',

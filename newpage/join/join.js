@@ -1,5 +1,7 @@
 // Joining New Page: pay by card (Stripe) or use a scholarship code.
 // Prices shown here are only for display. The server works out what you're charged.
+import { nextStart, startDate, startLabel } from '/newpage/start-dates.js'
+
 const $ = id => document.getElementById(id)
 const PRICE = { program: 500, hour: 250, max: 8 }
 const S = { hours: 0, code: null, codeOk: false, busy: false, plan: new URL(location.href).searchParams.get('plan') === 'tools' ? 'tools' : 'program' }
@@ -11,14 +13,16 @@ function render() {
   const total = S.codeOk ? 0 : PRICE.program + S.hours * PRICE.hour
   const box = $('summary'); box.replaceChildren()
   const row = (l, r, cls) => { const d = document.createElement('div'); d.className = 'sum ' + (cls || ''); const a = document.createElement('span'), b = document.createElement('span'); a.textContent = l; b.textContent = r; d.append(a, b); box.append(d) }
-  row('New Page: 4 weeks, with a 60-minute session with Vik', S.codeOk ? '$0' : money(PRICE.program))
-  if (S.hours > 0 && !S.codeOk) row(`${S.hours} extra hour${S.hours === 1 ? '' : 's'} with Vik`, money(S.hours * PRICE.hour))
+  row('New Page: 4 weeks, with a 60-minute session with a human coach', S.codeOk ? '$0' : money(PRICE.program))
+  if (S.hours > 0 && !S.codeOk) row(`${S.hours} extra hour${S.hours === 1 ? '' : 's'} with a human coach`, money(S.hours * PRICE.hour))
   if (S.codeOk) row('Scholarship', 'covered')
+  row('Starts', startDate(nextStart()))
   row('Total', money(total), 'total')
+  $('j-start').replaceChildren(Object.assign(document.createElement('b'), { textContent: 'Enrolments are open.' }), ` You’ll join the next start: ${startLabel(nextStart())}. Your four weeks run from then.`)
   text($('h-val'), String(S.hours))
   $('h-minus').disabled = S.hours <= 0 || S.codeOk
   $('h-plus').disabled = S.hours >= PRICE.max || S.codeOk
-  text($('j-submit'), S.busy ? 'One moment…' : S.codeOk ? 'Join with my scholarship' : `Pay ${money(total)} and start`)
+  text($('j-submit'), S.busy ? 'One moment…' : S.codeOk ? 'Join with my scholarship' : `Pay ${money(total)} and enrol`)
   $('j-submit').disabled = S.busy
 }
 
@@ -27,6 +31,7 @@ function renderTools() {
   document.querySelector('#form-screen .note').textContent = 'join'
   document.querySelector('#form-screen h1').replaceChildren('Start ', Object.assign(document.createElement('span'), { className: 'hl', textContent: 'Skaiy and the tools' }))
   document.querySelector('#form-screen .lead').textContent = 'Skaiy the AI Coach, the Compass, the resume and cover letter writers, your planner and notes. $25 a month, cancel any time.'
+  $('j-start').hidden = true
   $('hours-field').hidden = true; $('j-code').closest('.field').hidden = true
   const box = $('summary'); box.replaceChildren()
   const row = (l, r, cls) => { const d = document.createElement('div'); d.className = 'sum ' + (cls || ''); const a = document.createElement('span'), b = document.createElement('span'); a.textContent = l; b.textContent = r; d.append(a, b); box.append(d) }
@@ -54,7 +59,7 @@ $('code-apply').addEventListener('click', async () => {
   try {
     const q = await post({ action: 'quote', hours: 0, code })
     S.codeOk = !!q.scholarship; S.code = code; S.hours = 0
-    text(msg, 'Scholarship applied. Your four weeks and your session with Vik are covered.')
+    text(msg, 'Scholarship applied. Your four weeks and your session with a human coach are covered.')
     msg.style.color = '#1d6b3a'
   } catch (e) { S.codeOk = false; S.code = null; text(msg, e.message); msg.style.color = '#B3261E' }
   render()
@@ -69,7 +74,7 @@ $('join-form').addEventListener('submit', async e => {
   S.busy = true; render()
   try {
     const d = await post({ action: 'start', plan: S.plan, name, email, hours: S.plan === 'tools' ? 0 : S.hours, code: S.plan !== 'tools' && S.codeOk ? S.code : undefined, website: $('j-website').value })
-    if (d.joined) { showDone({ scholarship: true, email, session: d.session }); return }
+    if (d.joined) { showDone({ scholarship: true, email, session: d.session, startsAt: d.startsAt }); return }
     if (d.url) { location.href = d.url; return }
     throw new Error('Something went wrong. Please try again.')
   } catch (e2) { text(err, e2.message); err.hidden = false }
@@ -79,13 +84,15 @@ $('join-form').addEventListener('submit', async e => {
 function signIn(session) { try { localStorage.setItem('np_app_session', session); return true } catch { return false } }
 
 // The thank-you screen. If we can sign them in, the button takes them straight into the app.
-function showDone({ scholarship = false, email = '', session = null, checking = false, problem = '', plan = S.plan } = {}) {
+function showDone({ scholarship = false, email = '', session = null, checking = false, problem = '', plan = S.plan, startsAt = null } = {}) {
   $('form-screen').hidden = true; $('cancel-screen').hidden = true; $('done-screen').hidden = false
   const signedIn = session ? signIn(session) : false
+  const start = startsAt ? new Date(startsAt).getTime() : null
+  const soon = plan !== 'tools' && start > Date.now()
   text($('done-title'), checking ? 'Thanks. One moment…' : plan === 'tools' ? 'You’re in. Welcome to Skaiy and the tools.' : 'You’re in. Welcome to New Page.')
-  text($('done-text'), problem || (checking ? 'We’re confirming your payment.'
+  text($('done-text'), problem || ((checking ? 'We’re confirming your payment.'
     : scholarship ? 'Your scholarship is confirmed, and you’re signed in.'
-      : 'Your payment went through' + (signedIn ? ', and you’re signed in.' : '.')))
+      : 'Your payment went through' + (signedIn ? ', and you’re signed in.' : '.')) + (soon && !checking ? ` Your four weeks start on ${startLabel(start)}.` : '')))
   const next = $('done-next'); next.replaceChildren()
   if (!checking && !problem) {
     const steps = plan === 'tools' ? [
@@ -94,8 +101,8 @@ function showDone({ scholarship = false, email = '', session = null, checking = 
       'Say hello to Skaiy in the Coach tab, then look in Tools for the Compass and the writers.'
     ] : [
       signedIn ? 'Tap the button below to open your New Page.' : `Open the welcome email we’ve sent${email ? ' to ' + email : ''}. Its button signs you straight in. (Check your junk folder if it’s not there in a few minutes.)`,
-      'Do your 2-minute check-in, or open Today if you’ve taken the quiz. That’s your plan for the four weeks.',
-      'Book your 60-minute session with Vik in week 2 or 3, under Tools.'
+      soon ? `Do your 2-minute check-in, or look through your plan if you’ve taken the quiz. Skaiy and the tools are open now, and week one begins on ${startDate(start)}.` : 'Do your 2-minute check-in, or open Today if you’ve taken the quiz. That’s your plan for the four weeks.',
+      'Book your 60-minute session with a human coach in week 2 or 3, under Tools.'
     ]
     steps.forEach(t => { const li = document.createElement('li'); li.textContent = t; next.append(li) })
   }
@@ -110,7 +117,7 @@ async function claim(sid) {
   for (let i = 0; i < 4; i++) {
     try {
       const d = await post({ action: 'claim', sid })
-      showDone({ email: d.email, session: d.session }); return
+      showDone({ email: d.email, session: d.session, plan: d.plan, startsAt: d.startsAt }); return
     } catch (e) {
       if (e.code !== 'not_paid') { showDone({ problem: e.message }); return }
       await new Promise(r => setTimeout(r, 2500))

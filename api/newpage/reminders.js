@@ -1,4 +1,4 @@
-import { sendMail } from '../../lib/newpage-mail.js'
+import { sendMail, fromAddress } from '../../lib/newpage-mail.js'
 import { supabase } from '../../lib/supabase.js'
 import { reminderEmail } from '../../lib/newpage-emails.js'
 
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     items.sort((a, b) => Number(a.overdue) - Number(b.overdue) || (a.start || '99').localeCompare(b.start || '99'))
     const mail = reminderEmail({ name: m.name, items: items.slice(0, 8) })
     try {
-      await sendMail({ from: `${process.env.FROM_NAME} <${process.env.FROM_EMAIL}>`, to: m.email, reply_to: process.env.ADMIN_EMAIL, subject: mail.subject, html: mail.html })
+      await sendMail({ from: fromAddress(), to: m.email, reply_to: process.env.ADMIN_EMAIL, subject: mail.subject, html: mail.html })
       await supabase.from('newpage_members').update({ last_reminder_on: today }).eq('id', m.id)
       sent.total++
     } catch (err) {

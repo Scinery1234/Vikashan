@@ -1,4 +1,4 @@
-import { sendMail } from '../../lib/newpage-mail.js'
+import { sendMail, fromAddress } from '../../lib/newpage-mail.js'
 import { supabase } from '../../lib/supabase.js'
 import { rateLimit } from '../../lib/security.js'
 import { signMagic, signSession, readToken } from '../../lib/newpage-auth.js'
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
       const link = `${APP_URL()}?t=${encodeURIComponent(signMagic(email))}`
       const mail = memberLoginEmail({ name: member.name, link })
       try {
-        await sendMail({ from: `${process.env.FROM_NAME} <${process.env.FROM_EMAIL}>`, to: email, reply_to: process.env.ADMIN_EMAIL, subject: mail.subject, html: mail.html })
+        await sendMail({ from: fromAddress(), to: email, reply_to: process.env.ADMIN_EMAIL, subject: mail.subject, html: mail.html })
       } catch (err) {
         console.error('Sign-in email failed:', err)
         return res.status(502).json({ error: 'We couldn’t send the email. Please try again in a minute.' })

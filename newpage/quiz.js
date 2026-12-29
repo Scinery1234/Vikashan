@@ -1,12 +1,13 @@
 import {
   buildQuestions, score, offersIntroCall, QUADRANTS, TIMEFRAMES, BLOCKERS, COACH, FEEL_STRUGGLING
 } from './quiz-logic.js'
+import { nextStart, startDate } from './start-dates.js'
 
-// Switch programOpen on (and set checkoutUrl) once New Page checkout is live.
-// Until then the New Page card collects "tell me when it opens" sign-ups.
+// While programOpen is on, the New Page card takes people to enrol. Switched off,
+// it collects "tell me when it opens" sign-ups instead.
 const CONFIG = {
-  programOpen: false,
-  checkoutUrl: null,
+  programOpen: true,
+  checkoutUrl: '/newpage/join',
   introCallUrl: '/#book-call',
   price: '$500'
 }
@@ -183,7 +184,7 @@ function resultScreen() {
 // What New Page is, before anyone is asked to join it.
 function newPageCard(where) {
   const action = CONFIG.programOpen && CONFIG.checkoutUrl
-    ? h('a', { class: 'btn btn-secondary', href: CONFIG.checkoutUrl, onclick: () => track('buy_click', { where }) }, `Start New Page: ${CONFIG.price}`)
+    ? h('a', { class: 'btn btn-secondary', href: CONFIG.checkoutUrl, onclick: () => track('buy_click', { where }) }, `Enrol in New Page: ${CONFIG.price}`)
     : S.wantsProgram
       ? h('p', { class: 'soft' }, 'Thanks. You’ll be among the first to hear when New Page opens.')
       : h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => tellMeWhenOpen(where) }, 'Tell me when it opens')
@@ -193,8 +194,8 @@ function newPageCard(where) {
     h('ul', {},
       h('li', {}, 'Your plan, loaded into a planner with morning reminders'),
       h('li', {}, 'Skaiy, an AI Coach for when you’re stuck, low on energy, or deciding, plus resume and cover letter tools'),
-      h('li', {}, 'A 60-minute 1:1 session with Vik')),
-    h('p', { class: 'small muted' }, `${CONFIG.price} for 4 weeks${CONFIG.programOpen ? '' : ' · opening soon'}`),
+      h('li', {}, 'A 60-minute 1:1 session with a human coach')),
+    h('p', { class: 'small muted' }, `${CONFIG.price} for 4 weeks${CONFIG.programOpen ? ` · next start ${startDate(nextStart())}, 10am Sydney time` : ' · opening soon'}`),
     h('p', { class: 'small' }, h('b', {}, 'Change your mind within 7 days? '), 'Full refund. ',
       h('b', {}, 'Do the four weeks and don’t move forward? '), 'Your next month is on us.'),
     action,
@@ -291,7 +292,7 @@ function doneScreen() {
         chipGroup('Would you like support from a coach?', COACH, 'coach')),
       call && h('div', { class: 'call-card', style: { background: Q.tint } },
         h('span', { class: 'offer-title' }, 'Since you’d like some support'),
-        h('p', {}, 'Book a free 20-minute call with Vik. You’ll talk about where you’re at and whether New Page is the right fit. No pressure either way.'),
+        h('p', {}, 'Book a free 20-minute call with a human coach. You’ll talk about where you’re at and whether New Page is the right fit. No pressure either way.'),
         h('a', { class: 'btn btn-primary', href: CONFIG.introCallUrl, onclick: () => track('call_click') }, 'Book a free call')),
       newPageCard('done')
     ],
@@ -308,7 +309,7 @@ function scholarshipScreen() {
       : h('input', { id, type, maxlength: '200', value: s[key], ...extra, oninput: e => { s[key] = e.target.value } }))
   return h('form', { class: 'screen', novalidate: true, onsubmit: submitScholarship },
     h('h2', {}, 'New Page scholarships'),
-    h('p', {}, 'Supported by Purposefields. Each month there are five free places in New Page for people who couldn’t otherwise afford it. A scholarship covers the full program, including your 1:1 session with Vik.'),
+    h('p', {}, 'Supported by Purposefields. Each month there are five free places in New Page for people who couldn’t otherwise afford it. A scholarship covers the full program, including your 1:1 session with a human coach.'),
     h('div', { class: 'card' },
       field('sc-name', 'Your name', 'name', 'text', { autocomplete: 'name' }),
       field('sc-email', 'Email', 'email', 'email', { autocomplete: 'email', inputmode: 'email' }),
@@ -349,7 +350,7 @@ function scholarshipDone() {
   return h('section', { class: 'screen' },
     h('span', { class: 'note' }, 'received'),
     h('h2', {}, `Thanks, ${S.schol.name.split(' ')[0]}.`),
-    h('p', {}, 'Vik reads every application personally and will reply by email.'),
+    h('p', {}, 'A human coach reads every application and will reply by email.'),
     h('button', { class: 'link-btn', type: 'button', onclick: () => go('start', fresh()) }, 'Back to the start'))
 }
 

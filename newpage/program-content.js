@@ -25,7 +25,7 @@ export const PROGRAM = {
     {
       title: 'Confirm your direction',
       goal: 'You’re clear and you have energy. Before you spend it on applications, make sure the role really fits your life, so the next three weeks are aimed at the right target.',
-      deliverables: ['Your Compass: values, North Star, must-haves and a plan', 'A confirmed target role, plus two alternatives', 'Your personal Career Direction Report', 'Your 1:1 with Vik booked'],
+      deliverables: ['Your Compass: values, North Star, must-haves and a plan', 'A confirmed target role, plus two alternatives', 'Your personal Career Direction Report', 'Your 1:1 with a human coach booked'],
       lessons: [
         { id: 'l1-direction', title: 'Why direction beats effort', minutes: 5, body: [
           'The most common way to waste a job search is to apply hard to the wrong target. Fifty applications for a role that doesn’t fit your life will cost you months, and an offer you take for the wrong reasons costs more.',
@@ -58,7 +58,7 @@ export const PROGRAM = {
         { text: 'Work through the Compass: your values, who you are, your North Star, what you need from work, strengths, choosing, and a plan with first steps.', minutes: 60, tool: 'compass' },
         { text: 'Create your Career Direction Report. It pulls your Compass, your check-in and your notes into one personal document.', minutes: 5, tool: 'report' },
         { text: 'Talk through anything the report surprised you with. Ask Skaiy to pressure-test your top choice.', minutes: 15, coach: 'career', prompt: 'I’ve done the Compass and read my Career Direction Report. Please pressure-test my top choice: what might I be missing?' },
-        { text: 'Book your 60-minute session with Vik for next week, when you have a draft resume to bring.', minutes: 5, tool: 'session' }
+        { text: 'Book your 60-minute session with a human coach for next week, when you have a draft resume to bring.', minutes: 5, tool: 'session' }
       ],
       templates: [
         { title: 'My must-haves', text: 'Role I’m aiming for:\nTwo alternatives:\n\nMust-haves\n- Lowest pay I’d accept: $\n- Most hours a week:\n- Where I’ll work (home, office, location):\n\nDeal-breakers\n-\n-\n\nNice-to-haves\n-\n-' }
@@ -69,7 +69,7 @@ export const PROGRAM = {
     {
       title: 'Sharpen your story',
       goal: 'Turn your experience into a resume, a profile and a short story that make the hiring manager’s decision easy.',
-      deliverables: ['A resume tailored to your target role', 'A “Why this role, and why now?” answer', 'An updated LinkedIn profile', 'A prepared brief for your session with Vik'],
+      deliverables: ['A resume tailored to your target role', 'A “Why this role, and why now?” answer', 'An updated LinkedIn profile', 'A prepared brief for your session with a human coach'],
       lessons: [
         { id: 'l2-scan', title: 'How a resume is really read', minutes: 5, body: [
           'A recruiter spends seconds on a first scan, and many employers use software to filter applications first. Both are looking for the same thing: proof that you can do this job.',
@@ -100,8 +100,8 @@ export const PROGRAM = {
         { text: 'Paste your work history and one of the ads into the resume writer. Read every line and fix anything that isn’t true.', minutes: 30, tool: 'resume' },
         { text: 'Write your answer to “Why this role, and why now?”. Use your North Star as the “why”. Ask Skaiy to tighten it to 60 seconds.', minutes: 20, coach: 'career', prompt: 'Help me write a 60-second answer to “Why this role, and why now?”. Use my North Star from the Compass as the why.' },
         { text: 'Rewrite your LinkedIn headline, About section and experience bullets so they match your resume.', minutes: 25, tool: 'linkedin' },
-        { text: 'Fill in your session brief, so Vik can start on the real issues straight away.', minutes: 10, tool: 'brief' },
-        { text: 'Have your 60-minute session with Vik if you’ve booked it for this week.', minutes: 60, tool: 'session' }
+        { text: 'Fill in your session brief, so your human coach can start on the real issues straight away.', minutes: 10, tool: 'brief' },
+        { text: 'Have your 60-minute session with a human coach if you’ve booked it for this week.', minutes: 60, tool: 'session' }
       ],
       templates: [
         { title: 'Bullet starter', text: '[Strong verb] + [what you did] + [result or scope]\n\nExample: Led a team of 8 to cut late deliveries by 30% across 12 sites.\n\nMy bullets:\n1.\n2.\n3.' },
@@ -249,7 +249,7 @@ export const PROGRAM = {
     {
       title: 'Find your reason',
       goal: 'When the first step feels heavy, it helps to remember what it’s for. This week you connect your goal to what matters to you.',
-      deliverables: ['Your Compass: values, North Star and a plan', 'A goal checked against your North Star', 'A “reason card” for hard days', 'Your Career Direction Report', 'Your 1:1 with Vik booked'],
+      deliverables: ['Your Compass: values, North Star and a plan', 'A goal checked against your North Star', 'A “reason card” for hard days', 'Your Career Direction Report', 'Your 1:1 with a human coach booked'],
       lessons: [
         { id: 'u2-reason', title: 'Motivation that lasts', minutes: 5, body: [
           'Pressure and guilt work for a day or two. What lasts is a reason that’s yours: something you care about that the task serves.',
@@ -280,7 +280,7 @@ export const PROGRAM = {
         { text: 'Write your goal in one sentence, like “Get a role as … by …”. Check it against your North Star: does it serve your number one value? Adjust it until it does.', minutes: 15 },
         { text: 'Write your reason card: one sentence you can read on a heavy day.', minutes: 5 },
         { text: 'Create your Career Direction Report, and read it once through.', minutes: 10, tool: 'report' },
-        { text: 'Book your 60-minute session with Vik, and fill in your session brief.', minutes: 15, tool: 'session' }
+        { text: 'Book your 60-minute session with a human coach, and fill in your session brief.', minutes: 15, tool: 'session' }
       ],
       templates: [
         { title: 'Reason card', text: 'My goal:\nWhy it matters (my number one value):\nThe sentence I’ll read on a heavy day:\n“I’m doing this so that…”' }
@@ -419,7 +419,7 @@ export const PROGRAM = {
     {
       title: 'Generate options',
       goal: 'Most people judge ideas too early. This week is for quantity, not quality.',
-      deliverables: ['At least ten career ideas', 'Your ideas scored on energy, fit and realism', 'Your top two ideas', 'A prepared brief for your session with Vik'],
+      deliverables: ['At least ten career ideas', 'Your ideas scored on energy, fit and realism', 'Your top two ideas', 'A prepared brief for your session with a human coach'],
       lessons: [
         { id: 'e2-diverge', title: 'Quantity first', minutes: 5, body: [
           'The first idea you have is rarely the best one, and the idea that feels silly is often a clue. So before you judge anything, produce a lot.',
@@ -449,7 +449,7 @@ export const PROGRAM = {
         { text: 'Mix it up: pair one thing you know, one thing you do well and one thing you love, and see what job that points to.', minutes: 20 },
         { text: 'Score each idea from 1 to 5 on energy, fit and realism. Circle your top two.', minutes: 20, coach: 'career', prompt: 'Help me score my career ideas on energy, fit with my values and realism.' },
         { text: 'If you’re torn between two, work through the choice with Skaiy’s Clarity compass focus.', minutes: 25, coach: 'clarity', prompt: 'I’m torn between two career ideas. Can we work through the decision?' },
-        { text: 'Fill in your session brief, so Vik can start on the real questions.', minutes: 10, tool: 'brief' }
+        { text: 'Fill in your session brief, so your human coach can start on the real questions.', minutes: 10, tool: 'brief' }
       ],
       templates: [
         { title: 'Idea scorecard', text: 'Idea | Energy (1-5) | Fit with values (1-5) | Realistic now (1-5) | Notes\n' }
@@ -459,7 +459,7 @@ export const PROGRAM = {
     {
       title: 'Bring it together',
       goal: 'You have your values, your strengths and a pile of ideas. This week you put them on one page, work out what you need from work, choose what to test, and plan how.',
-      deliverables: ['Your Compass, complete', 'A top choice and a second choice', 'Your Career Direction Report', 'Three experiments in your calendar', 'Your 1:1 with Vik'],
+      deliverables: ['Your Compass, complete', 'A top choice and a second choice', 'Your Career Direction Report', 'Three experiments in your calendar', 'Your 1:1 with a human coach'],
       lessons: [
         { id: 'e3-direction', title: 'From ideas to a direction', minutes: 6, body: [
           'A direction isn’t the answer to “what’s my perfect career?”. It’s “what’s worth testing next?”. You’re choosing an experiment, not a lifetime.',
@@ -494,7 +494,7 @@ export const PROGRAM = {
         { text: 'Pick a top choice and a second choice, with one line on why each made the list.', minutes: 15, coach: 'clarity', prompt: 'Help me choose between my top ideas, using my Compass answers.' },
         { text: 'Write outreach messages to two people doing the work you’re curious about, asking for a 20-minute chat.', minutes: 20, tool: 'outreach' },
         { text: 'Plan three experiments, put each in your planner with a date, and do the first one this week.', minutes: 15, tool: 'planner' },
-        { text: 'Have your 60-minute session with Vik.', minutes: 60, tool: 'session' }
+        { text: 'Have your 60-minute session with a human coach.', minutes: 60, tool: 'session' }
       ],
       templates: [
         { title: 'Experiment plan', text: 'Idea I’m testing:\nThe experiment (chat, taster or ad review):\nWhen:\nWhat I want to find out:\nWhat gave me energy / what didn’t:' },
@@ -635,7 +635,7 @@ export const PROGRAM = {
     {
       title: 'A gentle look ahead',
       goal: 'Once you’re a bit steadier, you can start noticing what you want, without any pressure to decide.',
-      deliverables: ['Moments you felt like yourself', 'A list of what you’d like more of', 'Your 1:1 with Vik booked, for when you’re ready'],
+      deliverables: ['Moments you felt like yourself', 'A list of what you’d like more of', 'Your 1:1 with a human coach booked, for when you’re ready'],
       lessons: [
         { id: 'r3-notice', title: 'Noticing what gives you energy', minutes: 5, body: [
           'You don’t need to decide anything yet. You only need to notice. Over a week, pay attention to when you feel a little more like yourself, at work or outside it.',
@@ -666,7 +666,7 @@ export const PROGRAM = {
         { text: 'Notice one moment this week when you felt like yourself. Write down what you were doing, who was there and what made it feel good.', minutes: 15 },
         { text: 'Finish this sentence three times, quickly, without editing: “I’d like more of…”', minutes: 5 },
         { text: 'Look at what repeats, and talk it through. It’s a clue, not a decision.', minutes: 20, coach: 'career', prompt: 'Here are some moments I felt like myself. What patterns do you see?' },
-        { text: 'Book your 60-minute session with Vik for when you’re ready, and fill in your brief if you’d like.', minutes: 15, tool: 'session' }
+        { text: 'Book your 60-minute session with a human coach for when you’re ready, and fill in your brief if you’d like.', minutes: 15, tool: 'session' }
       ],
       templates: [
         { title: 'Moments I felt like myself', text: 'Moment 1: what I was doing / who was there / what made it good\nMoment 2:\nMoment 3:\n\nI’d like more of:\n1.\n2.\n3.' }
@@ -693,7 +693,7 @@ export const PROGRAM = {
           '- If you feel steadier and curious, try the Explore program.',
           '- If you still feel low on energy, repeat weeks 1 and 2 and be kind to yourself. That’s pacing, not failing.',
           '- If you’ve felt flat or exhausted for more than a few weeks, talk to your GP or a counsellor.',
-          'Your session with Vik is a good place to talk about which fits.'
+          'Your session with your human coach is a good place to talk about which fits.'
         ] },
         { id: 'r4-experiments', title: 'Small experiments for when you’re ready', minutes: 4, body: [
           'When you feel a bit more energy, resist the urge to decide everything. Try tiny experiments instead.',
@@ -709,7 +709,7 @@ export const PROGRAM = {
         { text: 'Create your Career Direction Report, and read it gently.', minutes: 10, tool: 'report' },
         { text: 'Retake your check-in and see where your dot has moved.', minutes: 5 },
         { text: 'Create your Progress Report, and choose your next small step.', minutes: 10, tool: 'progress' },
-        { text: 'Have your 60-minute session with Vik if you haven’t already.', minutes: 60, tool: 'session' }
+        { text: 'Have your 60-minute session with a human coach if you haven’t already.', minutes: 60, tool: 'session' }
       ],
       templates: [
         { title: 'My gentle map', text: 'My top five values:\n1.\n2.\n3.\n4.\n5.\n\nThree “I am…” statements:\n1.\n2.\n3.\n\nMy North Star, in a paragraph:\n\nWhat work would need to leave me:' }

@@ -175,7 +175,7 @@ test('plan email shows each week, its optional New Page note, and no sales P.S. 
   assert.ok(!/Optional, with New Page:/.test(struggling.html), 'no product notes for someone struggling')
 })
 
-test('the Compass features in every plan, in the week Vik chose: Launch 1, Unstick 2, Explore 3, Recharge 4', () => {
+test('the Compass features in every plan, in the agreed week: Launch 1, Unstick 2, Explore 3, Recharge 4', () => {
   const week = { launch: 0, unstick: 1, explore: 2, recharge: 3 }
   for (const [k, i] of Object.entries(week)) {
     const weeks = QUADRANTS[k].weeks

@@ -45,5 +45,5 @@ test('the app payload marks the plan, hides buying, and the welcome email does n
   const mail = toolsWelcomeEmail({ name: 'Ana Reyes', link: 'https://x/app?t=1' })
   assert.match(mail.subject, /Skaiy and the tools/)
   assert.ok(mail.html.includes('300 messages') && mail.html.includes('3 resumes') && mail.html.includes('100 cover letters') && mail.html.includes('150 resumes tailored') && /human coach/.test(mail.html))
-  assert.ok(!/Vik/.test(mail.html), 'the tools welcome email does not name Vik')
+  assert.ok(!/Vik/.test(mail.html), 'the tools welcome email does not name the coach')
 })

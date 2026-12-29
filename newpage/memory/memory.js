@@ -31,7 +31,7 @@ async function show() {
   else if (s.state === 'trash') lead = `${hello}Skaiy’s memory of you is in the Trash. Skaiy can’t use it. It will be permanently deleted on ${fmt(s.deletedOn)}.`
   else lead = `${hello}Skaiy is still holding what it knows about you. On ${s.trashOn ? fmt(s.trashOn) : 'day 30'} it moves to the Trash, and 12 months after that it’s permanently deleted.`
   const box = el('div', null, { class: 'card' })
-  box.append(el('span', 'What’s held', { class: 'label' }), el('p', 'Your chats with Skaiy, the notes Skaiy keeps about you, your resume, your answers about yourself, your private notes, and anything you shared with Vik. It’s all encrypted. Your Compass, documents, tasks and progress are separate.'))
+  box.append(el('span', 'What’s held', { class: 'label' }), el('p', 'Your chats with Skaiy, the notes Skaiy keeps about you, your resume, your answers about yourself, your private notes, and anything you shared with your human coach. It’s all encrypted. Your Compass, documents, tasks and progress are separate.'))
   main.replaceChildren(
     el('div', null, {}, el('span', 'your privacy', { class: 'note' }), el('h1', 'Skaiy’s memory of you'), el('p', lead)),
     s.state === 'purged' ? null : box,

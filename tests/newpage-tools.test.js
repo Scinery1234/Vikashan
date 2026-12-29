@@ -26,7 +26,7 @@ test('specialist coaches share the member context, memory and safety line', () =
     assert.ok(sys.includes('You are Skaiy, the AI Coach') && sys.includes(`"${COACHES[id].name}" focus`) && !sys.includes('The member has chosen the "Career" focus'), id)
   }
   const career = coachSystem({ member, tasks: [], memory: [], coach: 'career' })
-  assert.ok(career.includes('You are Skaiy, the AI Coach') && career.includes('never pretend to be Vik'))
+  assert.ok(career.includes('You are Skaiy, the AI Coach') && career.includes('never pretend to be the human coach'))
 })
 
 test('the coach is told the Compass when there is one', () => {
@@ -211,7 +211,7 @@ test('an AI failure gives the member a useful message, and the log gets the real
   try {
     await assert.rejects(() => askJson({ system: 's', prompt: 'p', schema: { type: 'object', properties: {} } }), e => e.status === 401 && /invalid x-api-key/.test(e.message))
   } finally { globalThis.fetch = real }
-  assert.match(aiMessage({ status: 401 }), /tell Vik/)
+  assert.match(aiMessage({ status: 401 }), /Reply to any New Page email/)
   assert.match(aiMessage({ status: 404 }), /model/)
   assert.match(aiMessage({ status: 429 }), /busy/)
   assert.match(aiMessage(new Error('x')), /try again in a minute/)

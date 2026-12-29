@@ -1,4 +1,4 @@
-import { sendMail } from '../../lib/newpage-mail.js'
+import { sendMail, fromAddress } from '../../lib/newpage-mail.js'
 import { supabase } from '../../lib/supabase.js'
 import { requireAdmin } from '../../lib/auth.js'
 import { launchEmail } from '../../lib/newpage-emails.js'
@@ -43,10 +43,10 @@ export default async function handler(req, res) {
   const { mode, checkoutUrl } = req.body || {}
   if (checkoutUrl && !validUrl(checkoutUrl)) return res.status(400).json({ error: 'The checkout link must start with https://' })
   const url = validUrl(checkoutUrl)
-  const from = `${process.env.FROM_NAME} <${process.env.FROM_EMAIL}>`
+  const from = fromAddress()
 
   if (mode === 'test') {
-    const mail = launchEmail({ name: 'Vik', checkoutUrl: url })
+    const mail = launchEmail({ name: 'Sam', checkoutUrl: url })
     try {
       await sendMail({ from, to: process.env.ADMIN_EMAIL, subject: `[Test] ${mail.subject}`, html: mail.html })
     } catch (err) {

@@ -28,13 +28,14 @@
     <section class="screen" id="form-screen">
       <span class="note">join</span>
       <h1>Start <span class="hl">New Page</span></h1>
-      <p class="lead">Four weeks with a coach in your corner, and a 60-minute session with Vik.</p>
+      <p class="lead">Four weeks with Skaiy, your AI Coach, in your corner, and a 60-minute session with a human coach.</p>
+      <p id="j-start"><b>Enrolments are open.</b> A new group starts every second Saturday at 10am, Sydney time.</p>
       <form id="join-form" class="card" novalidate>
         <div class="field"><label for="j-name">Your name</label><input id="j-name" type="text" autocomplete="name" maxlength="80" required></div>
         <div class="field"><label for="j-email">Email</label><input id="j-email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
           <p class="small muted">This is how you’ll sign in. We’ll send a link, so there’s no password.</p></div>
         <div class="hp" aria-hidden="true"><label for="j-website">Leave this empty</label><input id="j-website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="field" id="hours-field"><span class="label" id="hours-label">Extra time with Vik (optional)</span>
+        <div class="field" id="hours-field"><span class="label" id="hours-label">Extra time with a human coach (optional)</span>
           <p class="small muted">Each extra hour is a 60-minute session, $250. Add up to 8.</p>
           <div class="stepper" role="group" aria-labelledby="hours-label"><button type="button" id="h-minus" aria-label="One fewer extra hour">−</button><output id="h-val" aria-live="polite">0</output><button type="button" id="h-plus" aria-label="One more extra hour">+</button></div></div>
         <div class="field"><label for="j-code">Scholarship code (if you have one)</label>
@@ -42,7 +43,7 @@
           <p class="small" id="code-msg" role="status"></p></div>
         <div id="summary" aria-live="polite"></div>
         <p class="error" id="j-error" role="alert" hidden></p>
-        <button class="btn btn-primary" type="submit" id="j-submit">Pay and start</button>
+        <button class="btn btn-primary" type="submit" id="j-submit">Pay and enrol</button>
         <p class="small muted" id="j-fine">Pay by card on the next page. <b>Change your mind within 7 days? Full refund.</b> Do the four weeks and don’t move forward? Your next month is on us. Coaching, not therapy. For people 18 and over.</p>
       </form>
     </section>
@@ -52,11 +53,11 @@
       <p id="done-text"></p>
       <div class="card"><span class="label">What happens next</span><ol id="done-next" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px"></ol></div>
       <a class="btn btn-primary" id="done-go" href="/newpage/app">Open New Page</a>
-      <p class="small muted">Questions? Reply to the welcome email and it comes straight to Vik.</p>
+      <p class="small muted">Questions? Reply to the welcome email and a person will read it.</p>
     </section>
     <section class="screen" id="cancel-screen" hidden>
       <h2>No payment was taken</h2>
-      <p>You can start again whenever you’re ready. If something went wrong, reply to any email from Vik.</p>
+      <p>You can start again whenever you’re ready. If something went wrong, reply to any New Page email.</p>
       <button class="btn btn-primary" type="button" id="cancel-back">Back to the form</button>
     </section>
   </main>

@@ -8,7 +8,7 @@ import { openVault, openText, openJson } from '../../lib/newpage-vault.js'
 import { eraseMemory } from '../../lib/newpage-memory-store.js'
 import { cleanAbout } from '../../lib/newpage-context.js'
 import { endedAt, trashOn, purgeOn } from '../../lib/newpage-retention.js'
-import { vikTaskEmail } from '../../lib/newpage-emails.js'
+import { coachTaskEmail } from '../../lib/newpage-emails.js'
 import { sendMail, fromAddress } from '../../lib/newpage-mail.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -18,7 +18,7 @@ const ID_RE = /^[0-9a-f-]{36}$/i
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
 
-// What Vik may see of a member's chats and what Skaiy has learned, decided by the
+// What the coach may see of a member's chats and what Skaiy has learned, decided by the
 // member's own privacy choice. Reading it is logged where the member can see it.
 async function memberPrivacyView(row) {
   const level = row.privacy || null
@@ -67,9 +67,9 @@ async function memberPrivacyView(row) {
 //   POST { id, renew: true }                a paid renewal: 1 more month and 1 more session
 //   POST { id, accessUntil: 'YYYY-MM-DD'|null, sessionsIncluded? }
 //   GET  ?detail=<id>                       one member: plan position, tasks, check-ins, coach notes
-//   POST { id, addTask: { title, due?, start?, mins?, notify? } }   a task from Vik, optionally scheduled
-//   POST { id, deleteTask: <task id> }      remove a task Vik added
-//   POST { id, coachNotes: '...' }          Vik's private notes (never shown to the member)
+//   POST { id, addTask: { title, due?, start?, mins?, notify? } }   a task from the coach, optionally scheduled
+//   POST { id, deleteTask: <task id> }      remove a task the coach added
+//   POST { id, coachNotes: '...' }          the coach's private notes (never shown to the member)
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end()
   if (!requireAdmin(req, res)) return
@@ -96,7 +96,7 @@ export default async function handler(req, res) {
     ])
     const privacy = await memberPrivacyView(row)
     const pos = programPosition(m.plan_started_at, Date.now())
-    return res.json({ member: m, position: { week: pos.week, day: pos.day, complete: !!pos.complete }, stepsDone: (progress.data || []).length, tasks: tasks.data || [], checkins: checkins.data || [], goals: goals.data || [], privacy, emails: emails.data || [], programEmails: row.program_emails !== false })
+    return res.json({ member: m, position: { week: pos.week, day: pos.day, complete: !!pos.complete, startsAt: pos.started ? null : pos.startsAt }, stepsDone: (progress.data || []).length, tasks: tasks.data || [], checkins: checkins.data || [], goals: goals.data || [], privacy, emails: emails.data || [], programEmails: row.program_emails !== false })
   }
   if (req.method === 'GET') {
     const { data, error } = await supabase.from('newpage_members')
@@ -136,7 +136,7 @@ export default async function handler(req, res) {
     if (error) return res.status(500).json({ error: 'We couldn’t save that task.' })
     let emailed = false, emailError = null
     if (t.notify) {
-      const mail = vikTaskEmail({ name: m.name, title, due, start, mins: start ? mins || 30 : null, note: typeof t.note === 'string' ? t.note.trim().slice(0, 500) : '' })
+      const mail = coachTaskEmail({ name: m.name, title, due, start, mins: start ? mins || 30 : null, note: typeof t.note === 'string' ? t.note.trim().slice(0, 500) : '' })
       try { await sendMail({ from: fromAddress(), to: m.email, reply_to: process.env.ADMIN_EMAIL, subject: mail.subject, html: mail.html }); emailed = true } catch (err) { console.error('Task email failed:', err); emailError = err.message }
     }
     return res.json({ ok: true, task, emailed, emailError })

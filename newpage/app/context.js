@@ -1,6 +1,6 @@
 // Your context: everything Skaiy knows about you, and who can see it. Skaiy keeps
 // notes as you chat without asking. This screen is where you see them, change
-// them, choose what Vik can see, and download or delete it all.
+// them, choose what your human coach can see, and download or delete it all.
 import { h, download } from './ui.js'
 import { fileToB64, resumeFileProblem } from './docfiles.js'
 
@@ -41,23 +41,23 @@ export function contextScreen(ctx) {
 
   // 1. Who can see what
   const privacy = h('div', { class: 'card' },
-    h('span', { class: 'label' }, '1. What can Vik see?'),
-    h('p', { class: 'small muted' }, 'Skaiy always uses what it knows to coach you. This is about Vik, your human coach.'),
-    h('div', { class: 'radios', role: 'radiogroup', 'aria-label': 'What Vik can see' }, ['private', 'share', 'all'].map(k => h('button', {
+    h('span', { class: 'label' }, '1. What can your human coach see?'),
+    h('p', { class: 'small muted' }, 'Skaiy always uses what it knows to coach you. This is about your human coach, who is a real person.'),
+    h('div', { class: 'radios', role: 'radiogroup', 'aria-label': 'What your human coach can see' }, ['private', 'share', 'all'].map(k => h('button', {
       type: 'button', role: 'radio', 'aria-checked': String(c.privacy === k), class: 'radio-card' + (c.privacy === k ? ' on' : ''),
       onclick: async () => { await run(ctx, 'privacy_set', { level: k }, 'Saved.'); ctx.render() }
     }, h('b', {}, c.privacyText[k].title), h('span', {}, c.privacyText[k].body)))),
-    !c.privacy && h('p', { class: 'small' }, 'Until you choose, Vik can see nothing.'),
-    c.views.length > 0 && h('p', { class: 'small muted' }, `Vik last looked at ${c.views[0].what} on ${fmt(c.views[0].created_at)}.`),
-    c.privacy && c.views.length === 0 && c.privacy !== 'private' && h('p', { class: 'small muted' }, 'Vik hasn’t looked at anything yet. When he does, it shows here.'))
+    !c.privacy && h('p', { class: 'small' }, 'Until you choose, your human coach can see nothing.'),
+    c.views.length > 0 && h('p', { class: 'small muted' }, `Your human coach last looked at ${c.views[0].what} on ${fmt(c.views[0].created_at)}.`),
+    c.privacy && c.views.length === 0 && c.privacy !== 'private' && h('p', { class: 'small muted' }, 'Your human coach hasn’t looked at anything yet. When they do, it shows here.'))
 
-  // 2. Share with Vik
+  // 2. Share with your human coach
   const share = ['share', 'all'].includes(c.privacy) && h('div', { class: 'card' },
-    h('span', { class: 'label' }, 'Share with Vik'),
-    c.privacy === 'all' ? h('p', { class: 'small' }, 'Vik can already read your chats and what Skaiy has learned, so there’s nothing to share. Choose “Only what I share” if you’d rather decide each time.')
-      : [h('p', { class: 'small' }, 'Send Vik a copy of what Skaiy knows about you: your answers, resume and notes. To share a chat, use “Share this chat with Vik” in the Coach tab.'),
-        h('div', { class: 'field' }, h('label', { for: 'sh-note' }, 'A note for Vik (optional)'), h('input', { id: 'sh-note', type: 'text', maxlength: '300', value: L.shareNote, oninput: e => { L.shareNote = e.target.value } })),
-        h('button', { class: 'btn btn-secondary', type: 'button', onclick: async () => { await run(ctx, 'share_context', { note: L.shareNote }, 'Shared with Vik.'); L.shareNote = ''; ctx.render() } }, 'Share my context with Vik')],
+    h('span', { class: 'label' }, 'Share with your human coach'),
+    c.privacy === 'all' ? h('p', { class: 'small' }, 'Your human coach can already read your chats and what Skaiy has learned, so there’s nothing to share. Choose “Only what I share” if you’d rather decide each time.')
+      : [h('p', { class: 'small' }, 'Send your human coach a copy of what Skaiy knows about you: your answers, resume and notes. To share a chat, use “Share this chat with your human coach” in the Coach tab.'),
+        h('div', { class: 'field' }, h('label', { for: 'sh-note' }, 'A note for your human coach (optional)'), h('input', { id: 'sh-note', type: 'text', maxlength: '300', value: L.shareNote, oninput: e => { L.shareNote = e.target.value } })),
+        h('button', { class: 'btn btn-secondary', type: 'button', onclick: async () => { await run(ctx, 'share_context', { note: L.shareNote }, 'Shared with your human coach.'); L.shareNote = ''; ctx.render() } }, 'Share my context with my human coach')],
     c.shares.length > 0 && h('div', {}, h('span', { class: 'label' }, 'What you’ve shared'),
       c.shares.map(s => h('div', { class: 'mem' }, h('span', {}, `${s.kind === 'chat' ? 'A chat' : 'Your context'} · ${fmt(s.created_at)}`), h('button', { class: 'link-btn blue', type: 'button', onclick: async () => { await run(ctx, 'share_delete', { id: s.id }, 'Taken back.'); ctx.render() } }, 'Take back')))))
 

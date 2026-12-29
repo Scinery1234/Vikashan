@@ -1,45 +1,15 @@
-// "Tell me when it opens" form on the New Page program page.
-const form = document.getElementById('wl-form')
-const err = document.getElementById('wl-error')
-const btn = document.getElementById('wl-submit')
-const done = document.getElementById('wl-done')
-const params = new URLSearchParams(location.search)
+// Fills in the next start dates on the program page. The page reads fine without it.
+import { upcomingStarts, startDate, startTime, startLabel } from '/newpage/start-dates.js'
 
-form.addEventListener('submit', async e => {
-  e.preventDefault()
-  const email = document.getElementById('wl-email').value.trim()
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    err.textContent = 'Add your email so we can let you know.'
-    err.hidden = false
-    document.getElementById('wl-email').focus()
-    return
-  }
-  err.hidden = true
-  btn.disabled = true
-  btn.textContent = 'Sending…'
-  try {
-    const res = await fetch('/api/newpage/waitlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email,
-        name: document.getElementById('wl-name').value.trim(),
-        website: document.getElementById('wl-website').value,
-        source: {
-          utm_source: params.get('utm_source'), utm_medium: params.get('utm_medium'),
-          utm_campaign: params.get('utm_campaign'), ref: document.referrer ? new URL(document.referrer).hostname : null
-        }
-      })
-    })
-    const data = await res.json().catch(() => ({}))
-    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
-    form.hidden = true
-    done.hidden = false
-    done.focus?.()
-  } catch (e2) {
-    err.textContent = e2.message
-    err.hidden = false
-    btn.disabled = false
-    btn.textContent = 'Tell me when it opens'
-  }
-})
+const starts = upcomingStarts(3)
+for (const el of document.querySelectorAll('[data-next-start]')) el.textContent = `The next start is ${startLabel(starts[0])}.`
+
+const list = document.getElementById('starts')
+list.replaceChildren(...starts.map((t, i) => {
+  const li = document.createElement('li')
+  const b = document.createElement('b')
+  b.textContent = startDate(t)
+  li.append(b, `, ${startTime(t)}${i === 0 ? ' (next start)' : ''}`)
+  return li
+}))
+list.hidden = false

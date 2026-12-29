@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   if (!rateLimit(req, res, { max: 30, windowMs: 60 * 60 * 1000, key: 'np-memory-page' })) return
   const b = req.body || {}
   const p = readToken(b.token, 'memory')
-  if (!p) return res.status(401).json({ error: 'That link has expired. Reply to any email from Vik and we’ll sort it out.', code: 'expired' })
+  if (!p) return res.status(401).json({ error: 'That link has expired. Reply to any New Page email and we’ll sort it out.', code: 'expired' })
   const { data: m } = await supabase.from('newpage_members').select('*').eq('id', p.sub).maybeSingle()
   if (!m) return res.status(404).json({ error: 'We couldn’t find that membership.' })
 

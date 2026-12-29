@@ -72,7 +72,7 @@ export const READINGS_LAUNCH = {
       '- Does your top choice honour your top values?',
       '- Does it meet your must-haves?',
       '- Does it connect to your North Star, even loosely?',
-      'If the answer to all three is yes, you’ve confirmed your direction and the next three weeks have a clear target. If one answer is no, you’ve found a question worth talking about with Skaiy, or in your session with Vik.',
+      'If the answer to all three is yes, you’ve confirmed your direction and the next three weeks have a clear target. If one answer is no, you’ve found a question worth talking about with Skaiy, or in your session with your human coach.',
       '## A worked example',
       'Daniel’s target is “project manager in construction”. His Compass shows his top values are Family, Fairness and Learning, and his North Star mentions being home for dinner most nights and mentoring younger people. The job he’s targeting involves long site days. He doesn’t drop it. He adds “project coordinator in a head-office role” to his alternatives and checks whether either honours his evenings. That’s a better position than discovering it in an interview.',
       '## Try this',

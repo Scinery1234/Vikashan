@@ -279,7 +279,7 @@ export const READINGS_RECHARGE = {
       '- In an emergency: 000.',
       '## Choose one small step',
       'Pick one small thing for the next month. It could be a conversation with one person, an hour of reading about one field, or simply keeping your reset going. Write it down, and put it in your planner.',
-      '## Use your session with Vik',
+      '## Use your session with your human coach',
       'Your 60-minute session is a good place to talk through which direction fits, how fast to go, and what support you need. Fill in the brief beforehand so you start on what matters.',
       '## A worked example',
       'After four weeks, Ben’s check-in has moved from Recharge toward Explore. He chooses a small step: one coffee chat with someone in a field he’s curious about, in three weeks’ time. He keeps his walk. He books his session for the day after the coffee, so he can talk about what he learned.',

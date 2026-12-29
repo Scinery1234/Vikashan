@@ -41,7 +41,7 @@ test('every task points at a real tool or coach, and lessons have unique ids', (
   for (const q of TYPES) for (const l of libraryFor(q)) { assert.ok(!ids.has(l.id) || SHARED_LIBRARY.includes(l), `duplicate ${l.id}`); ids.add(l.id) }
 })
 
-test('the Compass is the featured tool in exactly one week of each program, in Vik’s order', () => {
+test('the Compass is the featured tool in exactly one week of each program, in the agreed order', () => {
   for (const q of TYPES) {
     const weeks = PROGRAM[q]
     assert.deepEqual(weeks.map((w, i) => (w.tool === 'compass' ? i : -1)).filter(i => i >= 0), [COMPASS_WEEK[q]], q)
@@ -126,7 +126,7 @@ test('every full reading belongs to a lesson, ends with something to try, and pr
   }
 })
 
-test('the AI is always Skaiy: no content uses the old coach names or lets the AI pose as Vik', async () => {
+test('the AI is always Skaiy: no content uses the old coach names or lets the AI pose as the human coach', async () => {
   const { readFileSync, readdirSync } = await import('node:fs')
   const files = [...readdirSync('newpage').filter(f => f.endsWith('.js')).map(f => 'newpage/' + f), ...readdirSync('newpage/app').map(f => 'newpage/app/' + f), 'newpage/program/index.html', 'lib/newpage-emails.js']
   for (const f of files) {

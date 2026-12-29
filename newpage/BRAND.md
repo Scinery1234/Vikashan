@@ -28,15 +28,15 @@ Things New Page is not:
 |---|---|
 | **Purposefields** | The organisation New Page is by. Always "by Purposefields" or "a career program by Purposefields". The web address stays a subdomain of vikashan.org, and that is fine. |
 | **New Page** | The program. Title case in sentences ("Join New Page"). The logo wordmark is always lowercase: **new page**. |
-| **Vik** | The coach (Vikashan). Use "Vik" in friendly copy and emails, which are signed "Vik". |
-| **Vikashan** | Vik's coaching practice and the home of the website address. Don't use it as New Page's publisher name. |
-| **Skaiy** | The AI Coach inside New Page. Always "Skaiy" or "Skaiy, your AI Coach", never "Vik" and never "the Career Coach". Skaiy has nine focus areas (Career, Recovery, Action, Executive function, Reducing the charge, CBT, Interview, Offer and negotiation, Clarity compass). Say plainly that Skaiy is an AI. |
+| **A human coach** | The person who runs the 1:1 session. Never named. Say "a human coach" the first time and "your human coach" or "your coach" after that. Use "they". Emails are signed "The New Page team". |
+| **Vikashan** | The practice whose web address New Page sits under. Don't use it in New Page copy. |
+| **Skaiy** | The AI Coach inside New Page. Always "Skaiy" or "Skaiy, your AI Coach", never the human coach and never "the Career Coach". Skaiy has nine focus areas (Career, Recovery, Action, Executive function, Reducing the charge, CBT, Interview, Offer and negotiation, Clarity compass). Say plainly that Skaiy is an AI. |
 | Tools | Keep their own names: The Compass, Planner, Notes, Resume writer, Cover letter writer. |
 | Quadrants | **Recharge, Explore, Unstick, Launch.** Only reveal these after someone finishes the quiz. Don't name them, or say there are four, on the quiz start screen or in ads. |
 
 ## 3. Logo
 
-A page with a folded corner, with a highlighter stroke across it, next to the lowercase wordmark **new page** in Familjen Grotesk Bold. Under it, optionally, the tagline "A CAREER PROGRAM BY VIKASHAN" in small uppercase Figtree, letter-spaced.
+A page with a folded corner, with a highlighter stroke across it, next to the lowercase wordmark **new page** in Familjen Grotesk Bold. Under it, optionally, the tagline "A CAREER PROGRAM BY PURPOSEFIELDS" in small uppercase Figtree, letter-spaced.
 
 ```svg
 <svg width="32" height="36" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg">
@@ -144,14 +144,14 @@ It looks like a highlighter stroke across the lower half of the words. Use it on
 **Warm, plain, a little bit cheeky. Talk like a good coach across a table, not a brochure.** Use Australian spelling ("organise", "colour"), but always write "program", not "programme".
 
 - Short sentences. Active voice. Second person ("you").
-- Be specific. Say exactly what the person will get and do ("a 4-week plan", "a 60-minute 1:1 session with Vik").
+- Be specific. Say exactly what the person will get and do ("a 4-week plan", "a 60-minute 1:1 session with a human coach").
 - Name hard things kindly: "That's not laziness. It's usually a few things stacked up."
 - Small steps over big promises: "Shrink it until it takes 15 minutes."
 - Never promise outcomes ("land your dream job"). Never use hype ("Unlock your full potential!", "Transform your life").
 - Avoid jargon (synergy, leverage, empower, journey) and clinical words (diagnosis, assessment, symptoms, disorder).
 - No exclamation marks, except in a handwritten note ("sent!").
-- Buttons say exactly what happens: "Let's start", "Get my full 4-week plan", "Send my plan", "Tell me when it opens", "Book a free call".
-- Emails are written in first person as Vik, signed "Vik", short (under 120 words for follow-ups), with one job each.
+- Buttons say exactly what happens: "Let's start", "Get my full 4-week plan", "Send my plan", "Enrol now", "Book a free call".
+- Emails are written as "we", signed "The New Page team", short (under 120 words for follow-ups), with one job each.
 
 **Examples:**
 
@@ -176,7 +176,8 @@ It looks like a highlighter stroke across the lower half of the words. Use it on
 - **The full support list** (on the support screen): Lifeline 13 11 14, Beyond Blue 1300 22 4636, 13YARN 13 92 76, Emergency 000.
 - **If someone says they're really struggling,** show support first and remove every sales prompt.
 - **Price facts:**
-  - $500 for 4 weeks, including one 60-minute 1:1 session with Vik
+  - $500 for 4 weeks, including one 60-minute 1:1 session with a human coach
+  - a new group starts every second Saturday at 10am, Sydney time (dates come from `newpage/start-dates.js`)
   - optional renewal at $500 a month, including a monthly session
   - extra 1:1 hours $250
   - full refund within 7 days, or the next month free if you do the four weeks and don't move forward
@@ -189,14 +190,14 @@ It looks like a highlighter stroke across the lower half of the words. Use it on
 ## 10. Email style
 
 - White card on a `#F5F7FB` background, max 580px wide, with a 1px Rule border and 14px corners.
-- **Header:** "new page" in Familjen Grotesk Bold, then "BY VIKASHAN" in small uppercase Muted.
+- **Header:** "new page" in Familjen Grotesk Bold, then "BY PURPOSEFIELDS" in small uppercase Muted.
 - **Body:** Figtree, falling back to Helvetica or Arial, 16px, line-height 1.6, Ink.
 - Use the highlighter effect on one key phrase. Buttons are solid Ink with white text and 12px corners.
 - **Footer:** the crisis line, the coaching disclaimer and an unsubscribe link.
 
 ## 11. Social and share images
 
-- **Link preview image:** 1200×630, on ruled paper with the margin line and folded corner. Headline in Familjen Grotesk at about 96px, with a highlighted phrase and a Caveat note above it. The logo bottom-left and `vikashan.com.au/newpage` bottom-right.
+- **Link preview image:** 1200×630, on ruled paper with the margin line and folded corner. Headline in Familjen Grotesk at about 96px, with a highlighted phrase and a Caveat note above it. The logo bottom-left. No web address on it.
 - **Result share card:** 1080×1080, reading "I'm in {Quadrant}." The quadrant name is highlighted in its colour, with the tagline, a small 2×2 grid with the dot, the quiz question and the URL.
 - **Taglines by quadrant:**
   - Recharge: "Rest first, then the next page."

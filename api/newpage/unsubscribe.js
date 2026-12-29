@@ -2,7 +2,7 @@ import { supabase } from '../../lib/supabase.js'
 
 // One-click links from New Page emails.
 //   ?t=<token>          stop all New Page follow-ups for this email
-//   ?t=<token>&stay=1   keep hearing from Vik after the series ends
+//   ?t=<token>&stay=1   keep hearing from New Page after the series ends
 export default async function handler(req, res) {
   const token = typeof req.query.t === 'string' ? req.query.t : ''
   const stay = req.query.stay === '1'
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   const now = new Date().toISOString()
   if (stay) {
     await supabase.from('newpage_leads').update({ stay_subscribed: true }).eq('email', lead.email)
-    return page(res, 200, 'Thanks, you’re staying in touch', 'You’ll hear from Vik now and then. You can unsubscribe from any email.')
+    return page(res, 200, 'Thanks, you’re staying in touch', 'You’ll hear from New Page now and then. You can unsubscribe from any email.')
   }
   await supabase.from('newpage_leads').update({ unsubscribed_at: now, opt_in: false }).eq('email', lead.email)
   await supabase.from('newpage_waitlist').update({ unsubscribed_at: now }).eq('email', lead.email)

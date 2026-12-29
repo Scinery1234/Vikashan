@@ -43,12 +43,12 @@ export const PLANS = {
       title: 'Check in and make a gentle map',
       why: 'See what has shifted, then put what you’ve noticed on one page. It’s a map to hold, not a decision to make.',
       steps: [
-        'Retake the quiz at vikashan.com.au/newpage and see where your dot has moved. Many people move toward Explore or Unstick after a few weeks of steadying.',
+        'Retake the New Page quiz and see where your dot has moved. Many people move toward Explore or Unstick after a few weeks of steadying.',
         'Values and who you are: using last week’s notes, circle the ten values that matter most to you, narrow them to five, and put those in order. Autonomy, Balance, Challenge, Community, Creativity, Fairness, Flexibility, Growth, Helping others, Income, Leadership, Learning, Mastery, Meaning, Recognition, Security, Stability, Teamwork, Variety, Adventure. Then write three “I am…” statements about the whole of you, not just work: “I am a gardener”, “I am a good listener”, “I am someone who needs quiet mornings”.',
         'Your North Star: write a short paragraph picturing your number one value fully lived by your number one “I am”, in an ordinary week. Don’t worry about jobs. Then write what work would need to be like for you to have energy left over: the most hours a week, how much stress is okay, and where you’d like to work.',
         'Choose your next small step. If you feel steadier, try the Explore plan. If you’re still low on energy, repeat weeks 1 and 2 and be kind to yourself. That’s pacing, not failing. If you’ve felt flat or exhausted for more than a few weeks, it’s worth talking to your GP or a counsellor.'
       ],
-      withNewPage: 'The Compass takes you through your values, who you are, your North Star and what you need from work, in small pieces at your own pace. It saves to your account, and Skaiy knows what you find. Skaiy helps you choose the next step, and the 1:1 session with Vik is a good place to talk it through.',
+      withNewPage: 'The Compass takes you through your values, who you are, your North Star and what you need from work, in small pieces at your own pace. It saves to your account, and Skaiy knows what you find. Skaiy helps you choose the next step, and the 1:1 session with a human coach is a good place to talk it through.',
       tool: 'compass'
     }
   ],
@@ -96,7 +96,7 @@ export const PLANS = {
         'Write a simple plan: Now (what you’ll do in the next month), Building (skills or contacts to build over 3 to 6 months) and Making the move (what the move itself looks like). Put your first three steps in your calendar with dates.',
         'Retake the quiz. You may well be in Launch.'
       ],
-      withNewPage: 'Skaiy helps you make sense of what you learned and turns your plan into goals and tasks in your planner, and the 1:1 session with Vik is a good place to test your direction.'
+      withNewPage: 'Skaiy helps you make sense of what you learned and turns your plan into goals and tasks in your planner, and the 1:1 session with a human coach is a good place to test your direction.'
     }
   ],
 
@@ -190,7 +190,7 @@ export const PLANS = {
         'Do your weekly review: what’s moving, what’s stuck, and what’s next?',
         'Retake the quiz.'
       ],
-      withNewPage: 'Skaiy runs mock interviews, and the 1:1 session with Vik is often used for interview preparation.'
+      withNewPage: 'Skaiy runs mock interviews, and the 1:1 session with a human coach is often used for interview preparation.'
     }
   ]
 }

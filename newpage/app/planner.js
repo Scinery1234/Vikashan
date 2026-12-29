@@ -1,7 +1,7 @@
 // The planner: tasks with dates and time blocks, goals, and calendar export.
 import { h, todayStr, addDays, fmtDay, addMinutes, download, ics, gcalUrl } from './ui.js'
 
-const SOURCE = { coach: 'From Skaiy', compass: 'Compass', vik: 'From Vik' }
+const SOURCE = { coach: 'From Skaiy', compass: 'Compass', vik: 'From your coach' }
 const L = { newTask: '', due: '', start: '', mins: '30', goal: '', newGoal: '', goalDate: '', editing: null, showDone: false, err: '' }
 
 export function plannerScreen(ctx) {
@@ -32,7 +32,7 @@ export function plannerScreen(ctx) {
         t.start && h('span', { class: 'time' }, `${t.start}–${addMinutes(t.start, t.mins || 30)}`),
         t.due && h('span', { class: 'due' }, t.due < today ? `${fmtDay(t.due)} · overdue` : t.due === today ? 'Today' : fmtDay(t.due)),
         t.goalId && goalName(t.goalId) && h('span', { class: 'src' }, goalName(t.goalId)),
-        t.source !== 'you' && h('span', { class: 'src' + (t.source === 'vik' ? ' vik' : '') }, SOURCE[t.source] || t.source),
+        t.source !== 'you' && h('span', { class: 'src' + (t.source === 'vik' ? ' human' : '') }, SOURCE[t.source] || t.source),
         t.due && !t.done && h('a', { class: 'cal', href: gcalUrl(t), target: '_blank', rel: 'noopener', 'aria-label': `Add ${t.title} to Google Calendar` }, 'Google'),
         !t.done && h('button', { class: 'cal', type: 'button', onclick: () => { L.editing = t.id; render() } }, 'Edit')),
       h('button', { class: 'x', type: 'button', 'aria-label': `Delete ${t.title}`, onclick: () => run('task_delete', { id: t.id }) }, '×'))
@@ -109,7 +109,7 @@ export function plannerScreen(ctx) {
       h('p', { class: 'small muted' }, 'Around 7am Sydney time, only on days with something due.'),
       h('label', { class: 'check' },
         h('input', { type: 'checkbox', checked: me.member.programEmails, onchange: e => run('program_emails_set', { on: e.target.checked }) }),
-        h('span', {}, 'Email me Vik’s nudges during the four weeks')),
+        h('span', {}, 'Email me weekly nudges during the four weeks')),
       h('p', { class: 'small muted' }, 'A note at the start of weeks 2 to 4, a reminder to book your session, and a check-in if you go quiet. Receipts and booking emails always come.')))))
 }
 

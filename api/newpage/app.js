@@ -539,7 +539,7 @@ export default async function handler(req, res) {
       return res.json(await me(member, coachOf(b.coach)))
     }
 
-    // ── The included 1:1 session with Vik ──
+    // ── The included 1:1 session with a human coach ──
     case 'slots': {
       const date = String(b.date || '')
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: 'Choose a date.' })
@@ -552,11 +552,11 @@ export default async function handler(req, res) {
       const problem = bookingProblem(date, hour)
       if (problem) return res.status(400).json({ error: problem })
       const state = sessionState(member.sessions_included, (await load(member)).bookings)
-      if (state.remaining < 1) return res.status(403).json({ error: 'You’ve used the session included in New Page. Reply to any email from Vik to add more hours.', code: 'no_sessions' })
+      if (state.remaining < 1) return res.status(403).json({ error: 'You’ve used the session included in New Page. Reply to any New Page email to add more hours.', code: 'no_sessions' })
       const { slots } = await getAvailableSlots(date)
       if (!slots.some(sl => sl.hour === hour)) return res.status(409).json({ error: 'Sorry, that time was just taken. Please choose another.', code: 'taken' })
       const { data: type } = await supabase.from('session_types').select('*').eq('name', 'New Page 1:1 session').maybeSingle()
-      if (!type) return res.status(500).json({ error: 'Session booking isn’t set up yet. Please email Vik.' })
+      if (!type) return res.status(500).json({ error: 'Session booking isn’t set up yet. Please reply to any New Page email and we’ll book it for you.' })
 
       let { data: client } = await supabase.from('clients').select('*').eq('email', member.email).maybeSingle()
       if (!client) ({ data: client } = await supabase.from('clients').insert({ name: member.name || member.email, email: member.email, status: 'active' }).select().single())
@@ -582,11 +582,11 @@ export default async function handler(req, res) {
       return res.json({ ...(await me({ ...member, session_booked: true }, coachOf(b.coach))), booked: { date, time } })
     }
 
-    // ── Paying for more: another month, or extra hours with Vik ──
+    // ── Paying for more: another month, or extra hours with a human coach ──
     case 'renew_checkout':
     case 'hours_checkout': {
       if (!rateLimit(req, res, { max: 10, windowMs: 60 * 60 * 1000, key: `np-buy-${member.id}` })) return
-      if (member.source === 'scholarship') return res.status(403).json({ error: 'Scholarship places can’t be renewed here. Reply to any email from Vik to talk about it.', code: 'scholarship' })
+      if (member.source === 'scholarship') return res.status(403).json({ error: 'Scholarship places can’t be renewed here. Reply to any New Page email to talk about it.', code: 'scholarship' })
       const hours = b.action === 'hours_checkout' ? cleanHours(b.hours) : 0
       if (b.action === 'hours_checkout' && !hours) return res.status(400).json({ error: 'Choose between 1 and 8 hours.' })
       try {
@@ -665,10 +665,10 @@ export default async function handler(req, res) {
       return res.json(await me(member, coachOf(b.coach)))
     }
 
-    // "Share with Vik": a copy of a chat, or of the member's context, that Vik can read.
+    // "Share with your human coach": a copy of a chat, or of the member's context, that the coach can read.
     case 'share_chat':
     case 'share_context': {
-      if (!['share', 'all'].includes(member.privacy)) return res.status(400).json({ error: 'First choose “Only what I share” in Your context, so you stay in control of what Vik sees.' })
+      if (!['share', 'all'].includes(member.privacy)) return res.status(400).json({ error: 'First choose “Only what I share” in Your context, so you stay in control of what your human coach sees.' })
       const v = await writeVault(member)
       if (!v) return res.status(503).json({ error: 'Private storage isn’t set up yet, so nothing can be shared. Please try again later.' })
       const note = clip(b.note, 300)

@@ -1,4 +1,5 @@
 import { STATEMENTS, SCALE, FEELINGS, QUADRANTS } from '/newpage/quiz-logic.js'
+import { startDate, startTime } from '/newpage/start-dates.js'
 import { h, todayStr } from './ui.js'
 import { plannerScreen } from './planner.js'
 import { compassScreen, compassStatus, COMPASS_STEPS } from './compass.js'
@@ -100,7 +101,7 @@ function noAccessScreen() {
     h('p', {}, S.error || 'This email doesn’t have access to New Page.'),
     S.demoOver
       ? h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: '/newpage/demo' }, 'Start a fresh demo'), h('a', { class: 'btn btn-secondary', href: '/newpage/program' }, 'About New Page'))
-      : h('p', { class: 'muted' }, 'If you think that’s a mistake, reply to any email from Vik and it will be sorted out.'),
+      : h('p', { class: 'muted' }, 'If you think that’s a mistake, reply to any New Page email and we’ll sort it out.'),
     h('button', { class: 'link-btn', type: 'button', onclick: signOut }, 'Sign out'))
 }
 
@@ -196,7 +197,7 @@ function taskList(tasks, limit) {
       h('label', {},
         h('input', { type: 'checkbox', checked: t.done, onchange: async e => { try { await act('task_toggle', { id: t.id, done: e.target.checked }) } catch (err) { S.error = err.message } render() } }),
         h('span', { class: 't' }, t.title)),
-      (t.source === 'coach' || t.source === 'vik') && h('span', { class: 'src' + (t.source === 'vik' ? ' vik' : '') }, t.source === 'vik' ? 'From Vik' : 'From Skaiy'),
+      (t.source === 'coach' || t.source === 'vik') && h('span', { class: 'src' + (t.source === 'vik' ? ' human' : '') }, t.source === 'vik' ? 'From your coach' : 'From Skaiy'),
       t.due && h('span', { class: 'due' }, fmtDate(t.due)),
       h('button', { class: 'x', type: 'button', 'aria-label': `Delete ${t.title}`, onclick: async () => { try { await act('task_delete', { id: t.id }) } catch (err) { S.error = err.message } render() } }, '×')))
       : h('p', { class: 'muted small' }, 'No tasks yet. Add the next small thing you’ll do.'),
@@ -245,11 +246,37 @@ const ctx = {
 
 window.__npCtx = ctx
 
+// They've joined, but their four weeks start on a later date.
+const startsLater = me => me.member.plan !== 'tools' && me.program.started === false
+function startsCard(me) {
+  if (!startsLater(me)) return null
+  const t = new Date(me.program.startsAt).getTime()
+  return h('div', { class: 'week-card' },
+    h('h2', {}, `Your four weeks start ${startDate(t)}`),
+    h('p', {}, `Week one begins at ${startTime(t)}, Sydney time. We’ll email you that morning. Until then, have a look around: Skaiy and the tools are already open for you.`),
+    me.plan && h('p', { class: 'muted' }, `First up is “${me.plan.weeks[0].title}”. ${me.plan.weeks[0].goal}`),
+    h('div', { class: 'row' },
+      me.plan ? h('button', { class: 'btn btn-primary', type: 'button', onclick: () => go('plan') }, 'See your program') : h('button', { class: 'btn btn-primary', type: 'button', onclick: () => go('me') }, 'Start the check-in'),
+      h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => go('coach') }, 'Say hello to Skaiy')))
+}
+
 // ── Today ────────────────────────────────────────────────────────
 function todayScreen() {
   const me = S.me, p = me.program, plan = me.plan
   const first = (me.member.name || '').split(' ')[0]
   if (me.member.plan === 'tools') return toolsToday(me, first)
+  if (startsLater(me)) {
+    return h('section', { class: 'screen', style: plan ? { '--q': plan.color, '--hlc': plan.color, '--btn-shadow': plan.color } : {} },
+      h('div', { class: 'hello' }, h('span', { class: 'note' }, 'you’re in'), h('h1', {}, first ? `Hi ${first}.` : 'Welcome.')),
+      S.info && h('div', { class: 'soft', role: 'status' }, S.info),
+      !plan && h('p', { class: 'lead' }, 'While you wait, do the check-in. It takes about two minutes, and gives you your plan for the four weeks.'),
+      h('div', { class: 'today-grid' },
+        startsCard(me),
+        gettingStarted(me),
+        sessionCard(me),
+        h('div', { class: 'card' }, h('span', { class: 'label' }, 'Your next steps'), taskList(me.tasks, 5),
+          h('button', { class: 'link-btn blue', type: 'button', onclick: () => go('tools', 'planner') }, 'Open your planner'))))
+  }
   if (!plan) {
     return h('section', { class: 'screen' },
       h('span', { class: 'note' }, 'welcome'),
@@ -305,9 +332,9 @@ function gettingStarted(me) {
     h('div', { class: 'week-head' }, h('span', { class: 'label' }, 'Getting started'), h('button', { class: 'link-btn', type: 'button', onclick: () => { try { localStorage.setItem(GS_KEY, '1') } catch {} render() } }, 'Hide')),
     h('ul', { class: 'gs-list' },
       row(!!me.plan, 'Do your 2-minute check-in', 'Start', () => go('me')),
-      row(done, 'Tick off your first step below', 'See it', () => window.scrollTo({ top: 0, behavior: 'smooth' })),
+      !startsLater(me) && row(done, 'Tick off your first step below', 'See it', () => window.scrollTo({ top: 0, behavior: 'smooth' })),
       row(me.messages.length > 0 || !!S.coachUsed, 'Say hello to Skaiy, your AI Coach', 'Say hello', () => go('coach')),
-      !me.member.demo && row(me.sessions.upcoming.length > 0, 'Book your 1:1 with Vik (best in week 2 or 3)', 'Book', () => go('tools', 'session'))))
+      !me.member.demo && row(me.sessions.upcoming.length > 0, 'Book your 1:1 with a human coach (best in week 2 or 3)', 'Book', () => go('tools', 'session'))))
 }
 
 // Today for Skaiy and the tools members: no program weeks, so it's their tasks, Skaiy and the tools.
@@ -339,7 +366,7 @@ function renewCard(me) {
   const until = me.member.accessUntil ? new Date(me.member.accessUntil).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }) : null
   return h('div', { class: 'card' },
     h('span', { class: 'label' }, 'Keep going'),
-    h('p', {}, 'Want another month? $500 gets you a month of New Page and one more 60-minute session with Vik.', until && ` Your access currently runs to ${until}.`),
+    h('p', {}, 'Want another month? $500 gets you a month of New Page and one more 60-minute session with a human coach.', until && ` Your access currently runs to ${until}.`),
     S.error && h('p', { class: 'error', role: 'alert' }, S.error),
     h('button', { class: 'btn btn-primary', type: 'button', disabled: S.busy, onclick: () => buy('renew_checkout') }, S.busy ? 'One moment…' : 'Renew for $500'),
     h('p', { class: 'small muted' }, 'You pay on a secure Stripe page. It’s one month at a time. Nothing renews by itself.'))
@@ -348,14 +375,14 @@ function renewCard(me) {
 function sessionCard(me) {
   const p = me.program, ss = me.sessions
   return h('div', { class: 'card' },
-    h('span', { class: 'label' }, 'Your 1:1 with Vik'),
+    h('span', { class: 'label' }, 'Your 1:1 with a human coach'),
     ss.upcoming.length
       ? [h('p', {}, h('b', {}, 'Session booked. '), `${new Date(ss.upcoming[0].date + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' })} at ${ss.upcoming[0].time}, Sydney time. The link is in your email.`),
          h('button', { class: 'link-btn blue', type: 'button', onclick: () => go('tools', 'session') }, 'See details')]
       : ss.remaining > 0
-        ? [h('p', {}, p.sessionWindow ? 'This is the best time to book your 60-minute session. Vik will have seen your plan and progress beforehand.' : 'Your 60-minute session is best booked for weeks 2 to 3, so there’s something to talk about. You can book it any time.'),
+        ? [h('p', {}, p.sessionWindow ? 'This is the best time to book your 60-minute session. Your human coach will have seen your plan and progress beforehand.' : 'Your 60-minute session is best booked for weeks 2 to 3, so there’s something to talk about. You can book it any time.'),
            h('button', { class: 'btn btn-primary', type: 'button', onclick: () => go('tools', 'session') }, 'Book your session')]
-        : h('p', {}, 'You’ve used your included session. Reply to any email from Vik if you’d like more time.'))
+        : h('p', {}, 'You’ve used your included session. Reply to any New Page email if you’d like more time.'))
 }
 
 // ── Plan ─────────────────────────────────────────────────────────
@@ -411,10 +438,10 @@ function coachScreen() {
       h('div', { class: 'sky-focus' },
         h('button', { class: 'chip focus-btn', type: 'button', 'aria-haspopup': 'dialog', onclick: () => openSky(ctx) }, focusIcon(info.id, 26), h('span', { class: 'muted' }, 'Focus: '), h('b', {}, info.name), ' ▾'),
         h('button', { class: 'link-btn blue', type: 'button', onclick: () => openSky(ctx) }, 'What can Skaiy help with?'))),
-    h('p', { class: 'small muted' }, `${info.blurb} Skaiy is an AI. It’s coaching, not therapy, and it can’t replace your session with Vik.`),
+    h('p', { class: 'small muted' }, `${info.blurb} Skaiy is an AI. It’s coaching, not therapy, and it can’t replace your session with a human coach.`),
     me.member.memoryRestored && !S.restoredSeen && h('p', { class: 'soft', role: 'status' }, 'Welcome back. Skaiy remembers you, and your chats and notes are exactly as you left them.'),
     !me.member.privacy && h('div', { class: 'tool-callout' },
-      h('div', {}, h('b', {}, 'Set up Skaiy (2 minutes)'), h('p', { class: 'small' }, 'Choose what Vik can see, and tell Skaiy about you: your resume, your Myers-Briggs type and more. Skaiy keeps notes as you chat, so you never repeat yourself.')),
+      h('div', {}, h('b', {}, 'Set up Skaiy (2 minutes)'), h('p', { class: 'small' }, 'Choose what your human coach can see, and tell Skaiy about you: your resume, your Myers-Briggs type and more. Skaiy keeps notes as you chat, so you never repeat yourself.')),
       h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => go('tools', 'context') }, 'Set up Skaiy')),
     !me.coachOn && h('p', { class: 'soft' }, 'The coach isn’t switched on yet. Everything else in New Page works.'),
     S.crisis && h('div', { class: 'crisis', role: 'alert' }, h('b', {}, 'Support is available right now'),
@@ -433,20 +460,20 @@ function coachScreen() {
     me.messages.length > 0 && h('button', { class: 'link-btn', type: 'button', onclick: async () => { if (!S.confirmClear) { S.confirmClear = true; render(); return } S.confirmClear = false; try { await act('coach_clear', { coach: S.coach }) } catch (err) { S.error = err.message } render() } },
       S.confirmClear ? 'Tap again to clear this conversation' : 'Clear this conversation'))
 }
-// "Share this chat with Vik", shown according to the member's privacy choice.
+// "Share this chat with your human coach", shown according to the member's privacy choice.
 function shareBlock(me) {
   const level = me.member.privacy
-  if (level === 'all') return h('p', { class: 'small muted' }, 'Vik can read your chats. ', h('button', { class: 'link-btn blue inline', type: 'button', onclick: () => go('tools', 'context') }, 'Change who can see them'))
-  if (level !== 'share') return h('button', { class: 'link-btn blue', type: 'button', onclick: () => go('tools', 'context') }, 'Want Vik to see this chat? Choose in Your context')
+  if (level === 'all') return h('p', { class: 'small muted' }, 'Your human coach can read your chats. ', h('button', { class: 'link-btn blue inline', type: 'button', onclick: () => go('tools', 'context') }, 'Change who can see them'))
+  if (level !== 'share') return h('button', { class: 'link-btn blue', type: 'button', onclick: () => go('tools', 'context') }, 'Want your human coach to see this chat? Choose in Your context')
   if (S.shareMsg) return h('p', { class: 'small', role: 'status' }, S.shareMsg, ' ', h('button', { class: 'link-btn blue inline', type: 'button', onclick: () => { S.shareMsg = ''; render() } }, 'OK'))
-  if (!S.shareOpen) return h('button', { class: 'btn btn-secondary share-btn', type: 'button', onclick: () => { S.shareOpen = true; render() } }, 'Share this chat with Vik')
+  if (!S.shareOpen) return h('button', { class: 'btn btn-secondary share-btn', type: 'button', onclick: () => { S.shareOpen = true; render() } }, 'Share this chat with your human coach')
   return h('form', { class: 'card share-form', onsubmit: async e => {
     e.preventDefault()
-    try { await call('/api/newpage/app', { action: 'share_chat', coach: S.coach, note: S.shareNote || '' }); S.shareMsg = 'Shared with Vik. You can take it back in Your context.'; S.shareOpen = false; S.shareNote = '' } catch (err) { S.coachError = err.message }
+    try { await call('/api/newpage/app', { action: 'share_chat', coach: S.coach, note: S.shareNote || '' }); S.shareMsg = 'Shared with your human coach. You can take it back in Your context.'; S.shareOpen = false; S.shareNote = '' } catch (err) { S.coachError = err.message }
     render()
   } },
-    h('p', { class: 'small' }, 'Vik will see this conversation as it is now. It’s just this chat, not your others.'),
-    h('div', { class: 'field' }, h('label', { for: 'share-note' }, 'A note for Vik (optional)'), h('input', { id: 'share-note', type: 'text', maxlength: '300', value: S.shareNote || '', oninput: e => { S.shareNote = e.target.value } })),
+    h('p', { class: 'small' }, 'Your human coach will see this conversation as it is now. It’s just this chat, not your others.'),
+    h('div', { class: 'field' }, h('label', { for: 'share-note' }, 'A note for your human coach (optional)'), h('input', { id: 'share-note', type: 'text', maxlength: '300', value: S.shareNote || '', oninput: e => { S.shareNote = e.target.value } })),
     h('div', { class: 'row' }, h('button', { class: 'btn btn-primary', type: 'submit' }, 'Share it'), h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { S.shareOpen = false; render() } }, 'Cancel')))
 }
 
@@ -472,11 +499,11 @@ const TOOL_GROUPS = [
     ['cover', 'Cover letter writer', 'A short letter in your voice for one specific job.'],
     ['linkedin', 'LinkedIn profile writer', 'Headline, About, experience and skills, from your own history.'],
     ['outreach', 'Outreach messages', 'Ask for a conversation, follow up, and say thank you.']]],
-  ['Your 1:1 with Vik', [
+  ['Your 1:1 with a human coach', [
     ['session', 'Book your session', 'Book the 60-minute session that comes with New Page.'],
-    ['brief', 'Session brief', 'Four questions so Vik can start on what matters.']]],
+    ['brief', 'Session brief', 'Four questions so your human coach can start on what matters.']]],
   ['Skaiy and your privacy', [
-    ['context', 'Your context', 'What Skaiy knows about you, what Vik can see, and your controls.']]],
+    ['context', 'Your context', 'What Skaiy knows about you, what your human coach can see, and your controls.']]],
   ['Stay on track', [
     ['planner', 'Planner', 'Tasks, time blocks, goals and a morning reminder.'],
     ['notes', 'Notes', 'A private place to type and work things out. Program templates open here too.'],
@@ -499,7 +526,7 @@ function toolsScreen() {
   const status = { session: me.sessions.upcoming.length ? 'Booked' : me.sessions.remaining ? `${me.sessions.remaining} included` : '', planner: due ? `${due} due today` : open ? `${open} open` : '', compass: compassNote, resume: '', cover: '', report: '', linkedin: '', outreach: '', brief: '', progress: '' }
   return h('section', { class: 'screen' },
     h('div', {}, h('span', { class: 'note' }, 'your toolkit'), h('h2', {}, 'Tools'), h('p', { class: 'muted' }, 'These save to your account, and Skaiy knows about your tasks.')),
-    TOOL_GROUPS.filter(([group]) => !(me.member.plan === 'tools' && group === 'Your 1:1 with Vik')).map(([group, items]) => [h('h3', { class: 'group' }, group), h('div', { class: 'toolgrid' }, items.map(([id, name, blurb]) =>
+    TOOL_GROUPS.filter(([group]) => !(me.member.plan === 'tools' && group === 'Your 1:1 with a human coach')).map(([group, items]) => [h('h3', { class: 'group' }, group), h('div', { class: 'toolgrid' }, items.map(([id, name, blurb]) =>
       h('button', { class: 'toolcard', type: 'button', onclick: () => go('tools', id) },
         h('b', {}, name), h('span', {}, blurb), status[id] && h('small', {}, status[id]))))]),
     h('div', { class: 'card' }, h('span', { class: 'label' }, 'Need to talk something through?'),
@@ -542,10 +569,10 @@ function meScreen() {
         h('button', { class: 'link-btn', type: 'button', onclick: async () => { try { await act('memory_delete', { all: true }) } catch (err) { S.error = err.message } render() } }, 'Forget everything')]
         : h('p', { class: 'muted small' }, 'Nothing yet. Skaiy keeps short notes as you chat, without asking. They appear here, and you can delete any of them, any time.'),
       h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => go('tools', 'context') }, 'Your context: resume, about you, privacy'),
-      h('p', { class: 'small muted' }, 'Vik can also see your plan, progress and check-ins to prepare for your session. What he can see of your chats is up to you.')),
+      h('p', { class: 'small muted' }, 'Your human coach can also see your plan, progress and check-ins to prepare for your session. What they can see of your chats is up to you.')),
     h('div', { class: 'card' }, h('span', { class: 'label' }, 'Your account'),
       h('dl', { class: 'kv' }, h('dt', {}, 'Name'), h('dd', {}, me.member.name || '—'), h('dt', {}, 'Email'), h('dd', {}, me.member.email),
-        h('dt', {}, 'Started'), h('dd', {}, new Date(me.member.startedAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }))),
+        h('dt', {}, startsLater(me) ? 'Starts' : 'Started'), h('dd', {}, new Date(me.member.startedAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }))),
       h('button', { class: 'btn btn-secondary', type: 'button', onclick: signOut }, 'Sign out')),
     h('div', { class: 'card' }, h('span', { class: 'label' }, 'Support, any time'),
       h('p', { class: 'small' }, 'Lifeline 13 11 14 (24/7) · Beyond Blue 1300 22 4636 · 13YARN 13 92 76 · Emergency 000')))
@@ -631,7 +658,7 @@ function renderDemoBar() {
   if (S.feedbackOpen) demoBar.append(feedbackForm())
 }
 function feedbackForm() {
-  if (S.feedbackSent) return h('form', { class: 'fb-form' }, h('p', {}, 'Thanks. That’s gone to Vik.'), h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { S.feedbackOpen = false; render() } }, 'Close'))
+  if (S.feedbackSent) return h('form', { class: 'fb-form' }, h('p', {}, 'Thanks. That’s gone to the New Page team.'), h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { S.feedbackOpen = false; render() } }, 'Close'))
   return h('form', { class: 'fb-form', onsubmit: async e => {
     e.preventDefault()
     const comment = (S.fbText || '').trim(); if (comment.length < 2) { S.fbErr = 'Write a few words first.'; render(); return }
