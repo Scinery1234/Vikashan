@@ -1,6 +1,6 @@
 # New Page brand guide
 
-Use this guide to design, write or build anything for **New Page**, the 4-week career program by **Purposefields**. Follow it exactly unless you're told otherwise. The live reference is the quiz at `vikashan.com.au/newpage` and the program page at `vikashan.com.au/newpage/program`. The code is in `newpage/styles.css`.
+Use this guide to design, write or build anything for **New Page**, the 4-week career program by **Purposefields**. Follow it exactly unless you're told otherwise. The live reference is the quiz at `vikashan.org/newpage` and the program page at `vikashan.org/newpage/program`. The code is in `newpage/styles.css`.
 
 ---
 

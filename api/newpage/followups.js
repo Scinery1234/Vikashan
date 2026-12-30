@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     const days = Math.floor((now - new Date(lead.created_at).getTime()) / DAY)
     const day = dueDay(days, lead.last_followup_day)
     if (!day) continue
-    const base = process.env.NEXT_PUBLIC_URL || 'https://vikashan.com.au'
+    const base = process.env.NEXT_PUBLIC_URL || 'https://vikashan.org'
     const mail = followupEmail({
       day, quadrant: lead.quadrant, name: lead.name, token: lead.unsubscribe_token, personal: lead.personal || {},
       stayUrl: `${base}/api/newpage/unsubscribe?t=${lead.unsubscribe_token}&stay=1`

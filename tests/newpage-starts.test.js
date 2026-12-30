@@ -152,3 +152,9 @@ test('nothing in New Page names the coach: it is always "a human coach"', () => 
     assert.ok(!/\bvik(ashan)?\b/i.test(s), `${f}: ${s.match(/.{0,40}\bvik(ashan)?\b.{0,40}/i)?.[0]}`)
   }
 })
+
+test('New Page only links to the domain we own', () => {
+  const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]))
+  const files = [...walk('newpage'), ...walk('api/newpage'), ...readdirSync('lib').filter(f => f.startsWith('newpage')).map(f => `lib/${f}`)].filter(f => /\.(js|html|css|py)$/.test(f))
+  for (const f of files) assert.ok(!/vikashan\.com\.au/.test(readFileSync(f, 'utf8')), f)
+})
