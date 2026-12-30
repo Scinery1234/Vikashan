@@ -1,12 +1,19 @@
 // Joining New Page: pay by card (Stripe) or use a scholarship code.
 // Prices shown here are only for display. The server works out what you're charged.
 import { nextStart, startDate, startLabel } from '/newpage/start-dates.js'
+import { ENROLMENTS_OPEN } from '/newpage/enrolments.js'
 
 const $ = id => document.getElementById(id)
 const PRICE = { program: 500, hour: 250, max: 8 }
 const S = { hours: 0, code: null, codeOk: false, busy: false, plan: new URL(location.href).searchParams.get('plan') === 'tools' ? 'tools' : 'program' }
 const money = n => `$${n.toLocaleString('en-AU')}`
 const text = (el, t) => { el.textContent = t }
+
+// The form, or "enrolments are paused" for the four-week program while they are.
+function showForm() {
+  const open = ENROLMENTS_OPEN || S.plan === 'tools'
+  $('paused-screen').hidden = open; $('form-screen').hidden = !open; $('cancel-screen').hidden = true
+}
 
 function render() {
   if (S.plan === 'tools') return renderTools()
@@ -85,7 +92,7 @@ function signIn(session) { try { localStorage.setItem('np_app_session', session)
 
 // The thank-you screen. If we can sign them in, the button takes them straight into the app.
 function showDone({ scholarship = false, email = '', session = null, checking = false, problem = '', plan = S.plan, startsAt = null } = {}) {
-  $('form-screen').hidden = true; $('cancel-screen').hidden = true; $('done-screen').hidden = false
+  $('paused-screen').hidden = true; $('form-screen').hidden = true; $('cancel-screen').hidden = true; $('done-screen').hidden = false
   const signedIn = session ? signIn(session) : false
   const start = startsAt ? new Date(startsAt).getTime() : null
   const soon = plan !== 'tools' && start > Date.now()
@@ -128,7 +135,8 @@ async function claim(sid) {
 
 const q = new URLSearchParams(location.search)
 if (q.get('done')) { const sid = q.get('sid'); history.replaceState(null, '', location.pathname); sid ? claim(sid) : showDone() }
-else if (q.get('cancelled')) { $('form-screen').hidden = true; $('cancel-screen').hidden = false }
-$('cancel-back').addEventListener('click', () => { $('cancel-screen').hidden = true; $('form-screen').hidden = false })
-const pre = q.get('code'); if (pre) { $('j-code').value = pre; $('code-apply').click() }
+else if (q.get('cancelled')) { $('paused-screen').hidden = true; $('cancel-screen').hidden = false }
+else showForm()
+$('cancel-back').addEventListener('click', showForm)
+const pre = q.get('code'); if (pre && ENROLMENTS_OPEN) { $('j-code').value = pre; $('code-apply').click() }
 render()

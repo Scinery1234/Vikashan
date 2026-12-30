@@ -118,15 +118,31 @@ async function withDb(handle, fn) {
 test('nobody is sent to pay while the database can’t be reached', async () => {
   let sessions = 0
   setStripe({ checkout: { sessions: { create: async () => { sessions++; return { url: 'https://pay.test' } } } } })
-  for (const plan of ['program', 'tools']) {
+  for (const plan of ['tools']) {
     const r = await withDb(() => reply(401, { message: 'Invalid API key' }), async () => { const r = res(); await checkout(req({ action: 'start', plan, name: 'Sam', email: 'a@b.co', hours: 0 }), r); return r })
     assert.deepEqual([r.code, r.body.code], [503, 'not_ready'], plan)
     assert.match(r.body.error, /haven’t taken any payment/)
   }
   assert.equal(sessions, 0)
-  const ok = await withDb(() => reply(200, []), async () => { const r = res(); await checkout(req({ action: 'start', name: 'Sam', email: 'a@b.co', hours: 0 }), r); return r })
+  const ok = await withDb(() => reply(200, []), async () => { const r = res(); await checkout(req({ action: 'start', plan: 'tools', name: 'Sam', email: 'a@b.co', hours: 0 }), r); return r })
   assert.equal(ok.body.url, 'https://pay.test')
   setStripe(null)
+})
+
+test('enrolments are paused: nobody can start paying or use a code, and the pages say so', async () => {
+  let sessions = 0, calls = 0
+  setStripe({ checkout: { sessions: { create: async () => { sessions++; return { url: 'https://pay.test' } } } } })
+  for (const body of [{ action: 'start' }, { action: 'start', plan: 'program' }, { action: 'start', plan: 'other' }, { action: 'start', code: 'NP-1A2B-3C4D-5E6F' }, { action: 'quote', code: 'NP-1A2B-3C4D-5E6F' }]) {
+    const r = await withDb(() => { calls++; return reply(200, []) }, async () => { const r = res(); await checkout(req({ name: 'Sam', email: 'a@b.co', hours: 0, ...body }), r); return r })
+    assert.deepEqual([r.code, r.body.code, r.body.url, r.body.joined], [403, 'paused', undefined, undefined], JSON.stringify(body))
+  }
+  assert.deepEqual([sessions, calls], [0, 0])
+  setStripe(null)
+  const read = f => readFileSync(f, 'utf8')
+  const page = read('newpage/program/index.html')
+  assert.ok(page.includes('Enrolments are paused') && !/newpage\/join|Enrol now|Enrolments are open/.test(page))
+  assert.match(read('newpage/join/index.html'), /id="form-screen" hidden/)
+  assert.match(read('newpage/quiz.js'), /programOpen: ENROLMENTS_OPEN/)
 })
 
 test('a paid join is saved with the start date they paid for, and access for four weeks from then', async () => {

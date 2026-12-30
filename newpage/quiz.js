@@ -2,11 +2,12 @@ import {
   buildQuestions, score, offersIntroCall, QUADRANTS, TIMEFRAMES, BLOCKERS, COACH, FEEL_STRUGGLING
 } from './quiz-logic.js'
 import { nextStart, startDate } from './start-dates.js'
+import { ENROLMENTS_OPEN } from './enrolments.js'
 
 // While programOpen is on, the New Page card takes people to enrol. Switched off,
 // it collects "tell me when it opens" sign-ups instead.
 const CONFIG = {
-  programOpen: true,
+  programOpen: ENROLMENTS_OPEN,
   checkoutUrl: '/newpage/join',
   introCallUrl: '/#book-call',
   price: '$500'
@@ -195,7 +196,7 @@ function newPageCard(where) {
       h('li', {}, 'Your plan, loaded into a planner with morning reminders'),
       h('li', {}, 'Skaiy, an AI Coach for when you’re stuck, low on energy, or deciding, plus resume and cover letter tools'),
       h('li', {}, 'A 60-minute 1:1 session with a human coach')),
-    h('p', { class: 'small muted' }, `${CONFIG.price} for 4 weeks${CONFIG.programOpen ? ` · next start ${startDate(nextStart())}, 10am Sydney time` : ' · opening soon'}`),
+    h('p', { class: 'small muted' }, CONFIG.programOpen ? `${CONFIG.price} for 4 weeks · next start ${startDate(nextStart())}, 10am Sydney time` : 'Enrolments are paused for now.'),
     h('p', { class: 'small' }, h('b', {}, 'Change your mind within 7 days? '), 'Full refund. ',
       h('b', {}, 'Do the four weeks and don’t move forward? '), 'Your next month is on us.'),
     action,

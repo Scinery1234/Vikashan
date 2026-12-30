@@ -6,6 +6,7 @@ import { grantMember } from '../../lib/newpage-grant.js'
 import { applyCheckout } from '../../lib/newpage-payments.js'
 import { signSession } from '../../lib/newpage-auth.js'
 import { nextStart } from '../../newpage/start-dates.js'
+import { ENROLMENTS_OPEN } from '../../newpage/enrolments.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '')
@@ -55,6 +56,8 @@ export default async function handler(req, res) {
   }
 
   const plan = b.plan === 'tools' ? 'tools' : 'program'
+  // Paid places and scholarship codes both stop here. Someone who had already paid is still let in, above.
+  if (plan === 'program' && !ENROLMENTS_OPEN) return res.status(403).json({ error: 'New Page enrolments are paused for now. Nothing has been charged.', code: 'paused' })
   if (plan === 'tools' && b.action === 'quote') return res.json({ plan, totalCents: PRICE.toolsCents, monthly: true })
   const hours = cleanHours(b.hours)
   if (hours === null) return res.status(400).json({ error: `Choose between 0 and ${PRICE.maxHours} extra hours.` })
